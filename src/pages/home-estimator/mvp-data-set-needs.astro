@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import merrittMattersLogo from '../../assets/images/merritt-matters-social.webp';
+import { withBase } from '../../utils/paths';
+---
+<BaseLayout title="MVP Data Set Needs | Your Third Estimate" description="The minimum data needed to build and validate a working roofing estimate alpha." socialImage={merrittMattersLogo} socialImageAlt="Merritt Matters logo">
+  <article class="dataset">
+    <nav><a href={withBase('/home-estimator/')}>← Your Third Estimate</a><span>Alpha build / Data requirements</span></nav>
+    <header><p class="eyebrow">Your Third Estimate</p><h1>MVP Data Set Needs.</h1><p class="intro">Start with roofing, one metropolitan area and a small set of real estimates. We are not training an AI model from scratch. Existing AI reads the documents; contractor pricing rules generate the third estimate.</p></header>
+    <section class="minimum"><p class="eyebrow">Minimum to start building</p><div class="metrics"><div><strong>20</strong><span>Real estimates</span></div><div><strong>10</strong><span>Projects with competing bids</span></div><div><strong>1</strong><span>Contractor price book</span></div></div><p>Start immediately with these documents. Collect more while building.</p></section>
+    <div class="columns">
+      <section><h2>Target for a working alpha</h2><ul><li>50–100 estimates, ideally paired bids for 25–50 projects.</li><li>At least 10 different contractors in the same metro.</li><li>A mix of itemized quotes and simpler proposals.</li><li>Accepted prices for 20 projects, where available.</li><li>Price books from 2–3 participating contractors.</li></ul><p>Matched bids on the same property are more valuable than unrelated estimates.</p></section>
+      <section><h2>What each estimate should contain</h2><ul><li>Project ZIP code, date and roof dimensions.</li><li>Materials, quantities and scope of work.</li><li>Labor, disposal, permits and other charges.</li><li>Warranties, exclusions and proposed total.</li><li>Final accepted price, if known.</li></ul><p>Retain the original PDF or photo with permission; redact personal information before using it for testing.</p></section>
+    </div>
+    <section class="sources"><h2>Where to get the data</h2><div class="source-grid"><div><strong>Personal network</strong><span>20 estimates</span></div><div><strong>Partner contractors</strong><span>50 historical estimates</span></div><div><strong>Local homeowners</strong><span>30 estimates, prioritizing matched bids</span></div></div><p>Offer founding contractors their first 10 qualified opportunities free in exchange for authorized sample estimates, pricing rules and feedback. Public sample documents can supplement extraction testing, not local pricing.</p></section>
+    <section class="flow-section"><h2>How the data becomes a product</h2><div class="pipeline"><div>Upload two quotes</div><b aria-hidden="true">→</b><div>AI extracts and compares scope</div><b aria-hidden="true">→</b><div>Price book calculates third estimate</div><b aria-hidden="true">→</b><div>Contractor validates</div></div></section>
+    <section class="finish"><div><p class="eyebrow">Alpha target</p><strong>7–14 days</strong><span>Founder-led build after initial data is available</span></div><div><p class="eyebrow">Estimated cash cost</p><strong>$500–$1,250</strong><span>AI, hosting, collection and pricing validation</span></div><p><b>Success:</b> reliably read two quotes, identify meaningful scope differences and produce a credible, contractor-validated third estimate. Hold back some projects for testing. No payments, automated matching or model training required. Targets are working assumptions, not measured requirements.</p></section>
+    <footer>Your Third Estimate / MVP data requirements</footer>
+  </article>
+</BaseLayout>
+<style>
+.dataset{--green:#285c48;--line:#dce3da;--pale:#eef3ee;max-width:960px;margin:2rem auto 4rem;padding:clamp(1.2rem,4vw,2.5rem);background:white;border:1px solid var(--line);font-size:15px;line-height:1.45;color:#232d28}
+nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:12px;color:#5c6861;margin-bottom:1.2rem}nav a{font-weight:700;text-decoration:none}
+header{border-bottom:2px solid var(--green);padding-bottom:.8rem;margin-bottom:1rem}
+.eyebrow{color:var(--green);text-transform:uppercase;font-size:11px;letter-spacing:.12em;font-weight:750;margin:0 0 .4rem}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em;margin:0 0 .5rem}h2{font-family:var(--serif);font-size:1.45rem;font-weight:400;margin:0 0 .5rem;color:#232d28}p{margin:0 0 .5rem}.intro{max-width:760px;margin:0}
+.minimum{padding:1rem;background:var(--pale);margin-bottom:1rem}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.4rem 0 .6rem}.metrics strong,.finish strong{display:block;font-size:2rem;color:var(--green);letter-spacing:-.04em;line-height:1.1}.metrics span,.finish span{display:block;font-size:.85em;color:#5c6861}.minimum p:last-child{margin:0}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.columns ul{padding-left:1.2rem;margin:.3rem 0 .6rem}.columns li{margin:.18rem 0}.columns p,.sources p{font-size:.9em}
+.sources,.flow-section,.finish{border-top:1px solid var(--line);padding-top:.8rem;margin-top:.8rem}.source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:.5rem}.source-grid div{border-left:2px solid var(--green);padding-left:.6rem}.source-grid span{display:block;font-size:.85em;color:#5c6861}
+.pipeline{display:flex;align-items:stretch;gap:.4rem}.pipeline div{flex:1;background:var(--pale);padding:.55rem;text-align:center;font-size:.86em;font-weight:650;color:var(--green);display:grid;place-items:center}.pipeline b{align-self:center;color:var(--green)}
+.finish{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.finish p:last-child{grid-column:1/-1;font-size:.9em;margin:0}.finish strong{font-size:1.7rem}footer{border-top:1px solid var(--line);margin-top:1rem;padding-top:.4rem;font-size:10px;color:#5c6861;text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:600px){.dataset{margin:1rem .65rem;padding:1rem}.columns{grid-template-columns:1fr;gap:.8rem}.metrics{gap:.5rem}.metrics strong{font-size:1.7rem}.source-grid{grid-template-columns:1fr}.pipeline{flex-direction:column}.pipeline b{transform:rotate(90deg)}}
+@page{size:letter;margin:.5in}
+@media print{:global(.site-header),:global(.site-footer),:global(.skip-link),nav{display:none!important}.dataset{max-width:none;margin:0;padding:0;border:0;font-size:10pt;line-height:1.3;print-color-adjust:exact;-webkit-print-color-adjust:exact}h1{font-size:30pt}h2{font-size:15pt}.columns{grid-template-columns:1fr 1fr;gap:1rem}.source-grid{grid-template-columns:repeat(3,1fr)}.pipeline{flex-direction:row}.pipeline b{transform:none}.minimum{padding:.7rem;margin-bottom:.7rem}.sources,.flow-section,.finish{margin-top:.5rem;padding-top:.5rem}section{break-inside:avoid}}
+</style>
