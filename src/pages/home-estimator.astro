@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Home Estimator | Business Opportunity Brief | MERRITT.NYC" description="A three-page venture brief for an AI-powered home improvement quote comparison and exclusive contractor opportunity marketplace.">
+  <div class="he-brief">
+    <nav class="he-nav" aria-label="Brief sections">
+      <a href="#market">01 Market</a><a href="#launch">02 Launch</a><a href="#model">03 Model &amp; capital</a>
+      <span>November 2026 / Concept stage</span>
+    </nav>
+
+    <article class="he-sheet" id="market" aria-labelledby="market-title">
+      <header class="he-heading">
+        <p class="he-kicker">Venture concept / 01</p>
+        <h1 id="market-title">Home Estimator</h1>
+        <p class="he-subtitle">Turning existing home improvement quotes into a credible competing offer.</p>
+      </header>
+      <section class="he-section" aria-labelledby="problem">
+        <h2 id="problem"><span>01</span> The problem</h2>
+        <p>Homeowners spend days collecting contractor estimates, yet have no consistent way to compare scope, materials, exclusions, warranties or price. Getting another bid often means repeating the same site visit and discovery process. Contractors, meanwhile, pay for leads with uncertain purchase intent and spend time preparing estimates that never close.</p>
+        <p><strong>The proposition:</strong> Upload existing estimates (ideally two; one is enough to begin). Receive a free, independent, itemized comparison and market price range. If the homeowner wants another offer, generate a proposed third estimate using an approved local contractor's pricing rules. The contractor validates it and pays for the exclusive, consent-based opportunity.</p>
+        <div class="he-callout"><strong>Core hypothesis</strong><p>A homeowner with existing bids is further along in the purchase journey. Documented scope can reduce selling effort and improve conversion enough to command a premium over ordinary leads. Neither the premium nor the conversion lift is proven.</p></div>
+      </section>
+      <section class="he-section" aria-labelledby="landscape">
+        <h2 id="landscape"><span>02</span> Market &amp; competitive landscape</h2>
+        <div class="he-stats">
+          <div><strong>$525B</strong><span>Annual US homeowner improvement and repair spending forecast <a href="https://www.jchs.harvard.edu/press-releases/remodeling-spending-continues-stagnate">[1]</a></span></div>
+          <div><strong>$587M</strong><span>Angi US lead revenue in 2025 <a href="https://www.sec.gov/Archives/edgar/data/1705110/000170511026000011/angi-20251231.htm">[2]</a></span></div>
+          <div><strong>$647M</strong><span>Modeled US opportunity-fee TAM at $100/lead; not observed revenue</span></div>
+        </div>
+        <p class="he-small">TAM model: $525B × 80% professionally contracted × 55% suitable categories × 35% multiple-bid incidence ÷ $12,500 average project = 6.47M potential opportunities; × $50–$150 yields $323M–$970M. Initial four-trade SAM: roughly $279M at $100/lead using prior $117B category spending and 85% professional installation. All filters, fee and average ticket are assumptions; actual addressable volume also depends on consent, matching and contractor demand. <a href="https://www.jchs.harvard.edu/improving-americas-housing-2025">[3]</a></p>
+        <div class="he-table-wrap">
+          <table class="he-table">
+            <thead><tr><th>Competitive segment</th><th>What exists today</th><th>Strategic implication</th></tr></thead>
+            <tbody>
+              <tr><td>Lead marketplaces</td><td>Angi, Thumbtack, Google Local Services</td><td>Established contractor spend; compete on verified intent, not lead volume.</td></tr>
+              <tr><td>Quote intelligence</td><td><a href="https://www.costreno.com/quote-analyzer">CostReno</a>, general-purpose AI</td><td>Free comparisons are not a durable moat.</td></tr>
+              <tr><td>Estimate-led marketplaces</td><td><a href="https://vibras.com/">Vibras</a>, <a href="https://www.instantroofer.com/roofing-leads/">Instant Roofer</a></td><td>Closest substitutes; Instant Roofer advertises paid leads from $30. Premium pricing must be earned.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="he-small"><strong>Positioning:</strong> Differentiate on existing-bid qualification, normalized scope, contractor-approved offers and measurable conversion. No claim of an uncontested market. Strength: high-intent workflow. Weakness: upload friction. Opportunity: local price data. Threat: incumbent replication and costly acquisition.</p>
+      </section>
+      <footer class="he-page-foot"><span>Home Estimator / Venture concept</span><span>01 / 03</span></footer>
+    </article>
+
+    <article class="he-sheet" id="launch" aria-labelledby="launch-title">
+      <header class="he-heading he-heading-compact">
+        <p class="he-kicker">Execution strategy / 02</p>
+        <h2 class="he-page-title" id="launch-title">Start with one market.</h2>
+        <p class="he-subtitle">Solve the chicken-and-egg problem before building a national marketplace.</p>
+      </header>
+      <section class="he-section">
+        <h2><span>03</span> Kickstart the flywheel</h2>
+        <p>Start supply-first in one metro and one trade. Dallas–Fort Worth non-emergency, retail asphalt roof replacements are a proposed test market, not a validated winner. Roofing has structured scopes and remote measurement options, but strong competition. HVAC replacement is the alternative.</p>
+        <div class="he-steps">
+          <div><b>1</b><strong>Recruit supply</strong><p>Sign 3–5 vetted anchor contractors with overlapping ZIP coverage, spare capacity and published price books. No subscription or exclusivity requirement. Agree to 1-business-day review, inspection rules and clear lead credits.</p></div>
+          <div><b>2</b><strong>Seed the data</strong><p>Collect 100 authorized, redacted historical estimates and a trade-specific price book. Use contractor rates and licensed measurement data; manually review uncertain scopes. Do not wait for consumer scale to create the first credible estimate.</p></div>
+          <div><b>3</b><strong>Acquire demand</strong><p>Launch a mobile web quote analyzer. Test paid search on “is my roofing quote too high” and related high-intent queries. Recruit home inspectors, real estate agents and local publishers as distribution partners. Deliver the analysis even without a match.</p></div>
+          <div><b>4</b><strong>Close the loop</strong><p>Offer one contractor at a time, with homeowner approval. Reserve capacity, send a redacted scope for review, obtain approval and release contact details only with consent. Track inspection, final price, sale and refund outcomes.</p></div>
+        </div>
+        <div class="he-flywheel" aria-label="Marketplace flywheel">
+          <div>More quote uploads</div><i aria-hidden="true">→</i><div>Better local benchmarks</div><i aria-hidden="true">→</i><div>More credible offers</div><i aria-hidden="true">→</i><div>More contractor wins &amp; repeat purchases</div><i aria-hidden="true">→</i><div>More coverage &amp; homeowner referrals</div>
+        </div>
+        <p class="he-small">The initial engine is founder-led contractor sales and targeted consumer acquisition, not network effects. The flywheel only begins once confirmed outcomes improve pricing and generate repeat contractor demand.</p>
+      </section>
+      <section class="he-section">
+        <h2><span>04</span> Go-to-market, validation &amp; expansion</h2>
+        <div class="he-table-wrap"><table class="he-table">
+          <thead><tr><th>Period</th><th>Action</th><th>Evidence required</th></tr></thead>
+          <tbody>
+            <tr><td>Days 1–30</td><td>20 homeowner and 20 contractor interviews; seed price books; recruit anchor contractors; test landing page.</td><td>Real quotes, coverage and willingness to pay.</td></tr>
+            <tr><td>Days 31–60</td><td>Concierge MVP; free quote analysis; manually price and route; test $50, $100 and $150 paid opportunities.</td><td>Homeowner consent, match acceptance and pricing accuracy.</td></tr>
+            <tr><td>Days 61–90</td><td>Target 100 paid opportunities; track outcomes to maturity, even beyond day 90; expand to 10–15 contractors only as demand supports it.</td><td>Positive contribution, observed close rate and repeat purchases.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="he-gates">
+          <div><strong>10%</strong><span>Visitor-to-completed upload</span></div><div><strong>40%</strong><span>Upload-to-opt-in</span></div><div><strong>70%</strong><span>Qualified-match acceptance</span></div><div><strong>20%+</strong><span>Paid lead close rate</span></div><div><strong>60%+</strong><span>Contractor repurchase in 60 days</span></div>
+        </div>
+        <p class="he-small"><strong>Decision gate:</strong> Positive unit contribution, acquisition cost at or below $60 at a realized $100 fee, and at least 80% of comparable validated estimates within 10%. Targets are hypotheses. Expand ZIP-by-ZIP, then replicate the roofing playbook in adjacent metros; introduce HVAC, windows and siding only after local liquidity and repeat purchases are proven. Avoid national launch and complex renovations initially.</p>
+      </section>
+      <footer class="he-page-foot"><span>Home Estimator / Venture concept</span><span>02 / 03</span></footer>
+    </article>
+
+    <article class="he-sheet" id="model" aria-labelledby="model-title">
+      <header class="he-heading he-heading-compact">
+        <p class="he-kicker">Operating model / 03</p>
+        <h2 class="he-page-title" id="model-title">A capital-efficient experiment.</h2>
+        <p class="he-subtitle">Build the estimation workflow, monetize the verified opportunity, then automate.</p>
+      </header>
+      <section class="he-section">
+        <h2><span>05</span> Business model &amp; infrastructure</h2>
+        <p>Free for homeowners. Charge contractors a fixed fee for a verified, exclusive opportunity after consent and contractor acceptance. Test $50–$150; no closed-job commission initially. At a $100 fee and 25% close rate, contractor acquisition cost is $400 per win (excluding its sales labor); on a $15,000 job that is 2.7% of revenue. On the platform side:</p>
+        <div class="he-economics"><div><span>Lead revenue</span><strong>$100</strong></div><div><span>Acquisition</span><strong>−$60</strong></div><div><span>Variable operations</span><strong>−$25</strong></div><div><span>Contribution</span><strong>$15 / 15%</strong></div></div>
+        <p class="he-small">Illustrative, before fixed costs. At $50/lead and the same cost structure, contribution is negative $35. At a 2.4% visitor-to-sold-lead rate, $60 CAC requires blended traffic cost of $1.44 or less. A 1,000-lead/month run rate at $100 yields $1.2M annual revenue, not a forecast.</p>
+        <div class="he-infra">
+          <div><strong>Consumer layer</strong><p>Responsive web app; PDF/photo upload; extraction, evidence-linked comparison, opt-in.</p></div>
+          <div><strong>Estimation layer</strong><p>Multimodal LLM extracts; deterministic scope and price engine computes contractor-specific line items, margin and confidence. Human validation for exceptions.</p></div>
+          <div><strong>Marketplace layer</strong><p>ZIP/trade/capacity matching, vetting, price-book management, lead acceptance, payments, refunds and outcome feedback.</p></div>
+        </div>
+        <p class="he-small"><strong>Stack:</strong> Next.js, PostgreSQL/PostGIS, encrypted object storage, multimodal API, background jobs, Stripe and an internal operations console. Separate neutral comparison from sponsored offers; use consent records, document minimization, access controls and retention/deletion policies. Verify licenses and insurance, avoid sharing competitors' prices and require contractor approval before a binding offer. Review local licensing and marketing rules. The <a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/1923106-homeadvisor-matter">FTC's HomeAdvisor case</a> illustrates why lead-quality claims must be substantiated.</p>
+      </section>
+      <section class="he-section">
+        <h2><span>06</span> Startup capital &amp; investment decision</h2>
+        <div class="he-budget">
+          <div class="he-budget-total"><span>90-day founder-led pilot</span><strong>$35,000</strong><small>Working range: $20K–$50K</small></div>
+          <div class="he-table-wrap"><table class="he-table he-budget-table">
+            <thead><tr><th>Use of funds</th><th>Budget</th></tr></thead>
+            <tbody>
+              <tr><td>Discovery and data collection</td><td>$3,000</td></tr>
+              <tr><td>Web MVP, AI and infrastructure</td><td>$8,000</td></tr>
+              <tr><td>Data licensing, legal and insurance</td><td>$6,000</td></tr>
+              <tr><td>Consumer acquisition tests</td><td>$8,000</td></tr>
+              <tr><td>Contractor onboarding and operations</td><td>$5,000</td></tr>
+              <tr><td>Contingency</td><td>$5,000</td></tr>
+              <tr><td><strong>Total</strong></td><td><strong>$35,000</strong></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <p class="he-small">Pilot assumes founder-led development and sales; excludes founder compensation, full-time hires and any substantial data license beyond the allowance. The $8K media/test budget is not a validated CAC: at 100 sales, spending it all on attributable acquisition means $80 CAC and misses the $60 target. Stage spend and distinguish research from acquisition. If the pilot passes, provisionally budget an additional $100K–$200K for six months of product hardening, local operations and controlled expansion; validate with vendor quotes and a hiring plan.</p>
+        <div class="he-callout"><strong>07 / Recommendation</strong><p>Fund the pilot, not a national platform. The McKinsey sequence is applied here: define the problem; disaggregate demand, supply, pricing and economics; prioritize marketplace liquidity; plan the pilot; analyze actual cohorts; synthesize outcomes; invest or stop. The decisive evidence is paid, repeatable contractor demand at positive contribution, not the quality of an AI demo.</p></div>
+        <p class="he-sources">Sources: <a href="https://www.jchs.harvard.edu/press-releases/remodeling-spending-continues-stagnate">[1] Harvard JCHS LIRA, Oct. 22, 2026</a>; <a href="https://www.sec.gov/Archives/edgar/data/1705110/000170511026000011/angi-20251231.htm">[2] Angi 2025 Form 10-K</a>; <a href="https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Improving_Americas_Housing_2025.pdf">[3] JCHS Improving America's Housing 2025</a>. Competitor claims are linked in page 1. All business projections, launch geography, pilot metrics and costs are hypotheses; no primary customer interviews or live acquisition tests have been conducted.</p>
+      </section>
+      <footer class="he-page-foot"><span>Home Estimator / Venture concept</span><span>03 / 03</span></footer>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .he-brief { --ink:#222825; --muted:#606b64; --accent:#386552; --line:#dcded7; --tint:#eef1eb; max-width:1000px; margin:2rem auto 4rem; padding:0 1.25rem; color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.52; }
+  .he-nav { display:flex; gap:1.2rem; align-items:center; flex-wrap:wrap; padding:0 0 1rem; font-size:12px; color:var(--muted); }
+  .he-nav a { font-weight:650; text-decoration:none; }
+  .he-nav span { margin-left:auto; }
+  .he-sheet { background:#fff; border:1px solid var(--line); border-radius:2px; padding:clamp(1.4rem,5vw,3rem); margin:0 0 1.2rem; scroll-margin-top:1rem; }
+  .he-heading { border-bottom:2px solid var(--accent); margin-bottom:1.35rem; padding-bottom:1.05rem; }
+  .he-kicker { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 .55rem; }
+  .he-heading h1,.he-page-title { font-family:var(--serif); font-weight:400; font-size:clamp(2.1rem,5vw,3.5rem); line-height:1.03; letter-spacing:-.035em; margin:0 0 .55rem; }
+  .he-heading-compact .he-page-title { font-size:clamp(1.9rem,4vw,2.7rem); }
+  .he-subtitle { font-size:1.05rem; color:var(--muted); margin:0; }
+  .he-section + .he-section { border-top:1px solid var(--line); margin-top:1.35rem; padding-top:1.2rem; }
+  .he-section h2 { display:flex; align-items:baseline; gap:.65rem; font-size:1.25rem; line-height:1.18; letter-spacing:-.02em; margin:0 0 .65rem; }
+  .he-section h2 span { color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.08em; }
+  .he-section p { margin:0 0 .65rem; }
+  .he-section p:last-child { margin-bottom:0; }
+  .he-callout { border-left:3px solid var(--accent); background:var(--tint); padding:.65rem .85rem; margin:.8rem 0; }
+  .he-callout strong { color:var(--accent); }
+  .he-callout p { margin:.2rem 0 0; }
+  .he-stats,.he-gates,.he-economics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; margin:.9rem 0; }
+  .he-stats > div,.he-gates > div,.he-economics > div { border-top:1px solid var(--line); padding:.45rem 0 0; }
+  .he-stats strong { display:block; font-size:clamp(1.5rem,3.6vw,2.3rem); line-height:1.15; color:var(--accent); letter-spacing:-.04em; }
+  .he-stats span,.he-gates span,.he-economics span { display:block; font-size:12px; color:var(--muted); line-height:1.3; }
+  .he-small,.he-sources { font-size:.85em; line-height:1.45; color:var(--muted); }
+  .he-table-wrap { overflow-x:auto; }
+  .he-table { width:100%; border-collapse:collapse; font-size:.86em; line-height:1.4; margin:.4rem 0 .7rem; }
+  .he-table th,.he-table td { text-align:left; vertical-align:top; border-bottom:1px solid var(--line); padding:.5rem .45rem; }
+  .he-table th { font-size:.86em; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; background:var(--tint); }
+  .he-table td:first-child { font-weight:650; }
+  .he-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1.15rem; margin:.85rem 0; }
+  .he-steps > div { border-top:1px solid var(--line); padding-top:.55rem; }
+  .he-steps b { display:inline-grid; place-items:center; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--accent); color:white; font-size:12px; margin-right:.4rem; }
+  .he-steps p { margin:.25rem 0 0; font-size:.9em; line-height:1.42; }
+  .he-flywheel { display:flex; align-items:stretch; gap:.35rem; margin:1rem 0 .65rem; }
+  .he-flywheel > div { display:flex; align-items:center; flex:1; justify-content:center; text-align:center; padding:.5rem .35rem; background:var(--tint); color:var(--accent); font-weight:700; font-size:12px; line-height:1.3; }
+  .he-flywheel i { align-self:center; font-style:normal; color:var(--accent); }
+  .he-gates { grid-template-columns:repeat(5,minmax(0,1fr)); gap:.6rem; }
+  .he-gates strong,.he-economics strong { display:block; font-size:1.2rem; color:var(--accent); letter-spacing:-.02em; }
+  .he-economics { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .he-economics > div:last-child { background:var(--tint); padding:.45rem .5rem; }
+  .he-infra { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin:.8rem 0; }
+  .he-infra > div { border-top:1px solid var(--line); padding-top:.5rem; }
+  .he-infra p { font-size:.86em; line-height:1.42; margin:.2rem 0 0; }
+  .he-budget { display:grid; grid-template-columns:1fr 1.7fr; gap:1rem; align-items:start; margin:.65rem 0; }
+  .he-budget-total { background:var(--tint); padding:.9rem; display:flex; flex-direction:column; }
+  .he-budget-total span,.he-budget-total small { color:var(--muted); font-size:.82em; }
+  .he-budget-total strong { font-size:clamp(1.7rem,4vw,2.5rem); line-height:1.2; color:var(--accent); letter-spacing:-.04em; }
+  .he-budget-table { margin:0; }
+  .he-budget-table th,.he-budget-table td { padding:.3rem .4rem; }
+  .he-budget-table th:last-child,.he-budget-table td:last-child { text-align:right; white-space:nowrap; }
+  .he-sources { border-top:1px solid var(--line); padding-top:.55rem; font-size:.75em; }
+  .he-page-foot { display:flex; justify-content:space-between; border-top:1px solid var(--line); margin-top:1.1rem; padding-top:.5rem; font-size:10px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; }
+  @media(max-width:600px) {
+    .he-brief { padding:0 .65rem; margin-top:1rem; }
+    .he-sheet { padding:1.15rem; }
+    .he-nav { gap:.65rem; }
+    .he-nav span { margin-left:0; width:100%; }
+    .he-steps,.he-infra,.he-budget { grid-template-columns:1fr; }
+    .he-stats,.he-economics,.he-gates { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .he-flywheel { flex-direction:column; }
+    .he-flywheel i { transform:rotate(90deg); }
+    .he-table:not(.he-budget-table) { min-width:460px; }
+  }
+  @page { size:letter; margin:.48in .55in; }
+  @media print {
+    :global(.site-header),:global(.site-footer),:global(.skip-link),.he-nav { display:none !important; }
+    :global(body) { background:white !important; margin:0 !important; min-width:0 !important; }
+    .he-brief { width:100%; max-width:none; margin:0; padding:0; font-size:10pt; line-height:1.35; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .he-sheet { border:0; margin:0; padding:0; border-radius:0; break-before:page; scroll-margin:0; }
+    .he-sheet:first-of-type { break-before:auto; }
+    .he-heading { margin-bottom:.65rem; padding-bottom:.6rem; }
+    .he-heading h1,.he-heading-compact .he-page-title { font-size:27pt; margin-bottom:.3rem; }
+    .he-subtitle { font-size:11pt; }
+    .he-kicker { font-size:8pt; margin-bottom:.3rem; }
+    .he-section + .he-section { margin-top:.8rem; padding-top:.65rem; }
+    .he-section h2 { font-size:14pt; margin-bottom:.4rem; }
+    .he-section p { margin-bottom:.4rem; }
+    .he-callout { margin:.5rem 0; padding:.4rem .6rem; }
+    .he-stats,.he-gates,.he-economics { margin:.5rem 0; }
+    .he-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .he-stats strong { font-size:22pt; }
+    .he-stats span,.he-gates span,.he-economics span { font-size:8pt; }
+    .he-table { margin:.25rem 0 .4rem; min-width:0 !important; font-size:8.5pt; }
+    .he-table th,.he-table td { padding:.3rem .35rem; }
+    .he-steps { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem .8rem; margin:.45rem 0; }
+    .he-steps > div { padding-top:.35rem; }
+    .he-flywheel { flex-direction:row; margin:.55rem 0 .35rem; }
+    .he-flywheel > div { font-size:8pt; padding:.35rem .2rem; }
+    .he-flywheel i { transform:none; }
+    .he-gates { grid-template-columns:repeat(5,minmax(0,1fr)); }
+    .he-economics { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .he-infra { grid-template-columns:repeat(3,minmax(0,1fr)); margin:.4rem 0; }
+    .he-budget { grid-template-columns:1fr 1.7fr; gap:.7rem; margin:.4rem 0; }
+    .he-budget-table th,.he-budget-table td { padding:.18rem .3rem; }
+    .he-budget-total { padding:.6rem; }
+    .he-budget-total strong { font-size:23pt; }
+    .he-page-foot { margin-top:.55rem; padding-top:.3rem; font-size:7pt; }
+    .he-small { font-size:8.5pt; line-height:1.3; }
+    .he-sources { font-size:7.5pt; }
+    .he-table-wrap { overflow:visible; }
+    .he-steps > div,.he-callout,.he-stats,.he-flywheel,.he-gates,.he-economics,.he-budget,.he-infra,tr { break-inside:avoid; }
+  }
+</style>
