@@ -1,0 +1,259 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="29910 Permit History | MERRITT.NYC"
+  description="A live, filtered view of Town of Bluffton renovation and modification permits relevant to ZIP code 29910."
+>
+  <div class="page-shell permit-page">
+    <header class="permit-intro">
+      <p class="eyebrow">Bluffton, South Carolina · 29910</p>
+      <h1>Permit history.</h1>
+      <p class="permit-deck">
+        A live view of renovation and modification records published by the Town of Bluffton,
+        with new development and planning applications removed.
+      </p>
+      <div class="source-line">
+        <span id="sync-status">Connecting to the Town permit feed…</span>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <section class="permit-controls" aria-label="Permit filters">
+      <label>
+        Lookback
+        <select id="lookback">
+          <option value="12">12 months</option>
+          <option value="24" selected>24 months</option>
+        </select>
+      </label>
+      <label>
+        Project status
+        <select id="status">
+          <option value="all">All statuses</option>
+          <option value="Active">Likely active</option>
+          <option value="Complete">Complete</option>
+          <option value="Unknown">Needs review</option>
+        </select>
+      </label>
+      <label class="permit-search">
+        Search
+        <input id="search" type="search" placeholder="Address, permit number, scope…" />
+      </label>
+      <label class="permit-checkbox">
+        <input id="exclude-new" type="checkbox" checked />
+        Exclude new construction
+      </label>
+    </section>
+
+    <dl class="permit-stats" aria-label="Permit summary">
+      <div><dt>Matching permits</dt><dd id="metric-count">—</dd></div>
+      <div><dt>Likely active</dt><dd id="metric-active">—</dd></div>
+      <div><dt>Recorded value</dt><dd id="metric-value">—</dd></div>
+      <div><dt>Stale, not complete</dt><dd id="metric-stale">—</dd></div>
+    </dl>
+
+    <section class="permit-results" aria-labelledby="results-title">
+      <div class="permit-results-heading">
+        <div>
+          <p class="eyebrow">Official records</p>
+          <h2 id="results-title"><span id="result-count">0</span> projects</h2>
+        </div>
+        <p>Town jurisdiction only. Some 29910 addresses fall under Beaufort County and are not included here.</p>
+      </div>
+      <div id="permit-list" class="permit-list" aria-live="polite">
+        <p class="permit-loading">Loading Town of Bluffton permits…</p>
+      </div>
+    </section>
+
+    <aside class="permit-method">
+      <div>
+        <p class="eyebrow">How to read the status</p>
+        <h2>A permit is evidence, not proof of today’s job-site activity.</h2>
+      </div>
+      <p>
+        “Likely active” means the Town record is issued, approved, open, pending, or has inspection activity
+        without a completion date. A finalization or completion date is treated as complete. Open the official
+        record for inspection history and confirm stale records with the Town.
+      </p>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .permit-page { padding-bottom: clamp(5rem, 10vw, 8rem); }
+  .permit-intro { max-width: 920px; padding-block: clamp(5rem, 10vw, 8rem) clamp(3rem, 6vw, 5rem); }
+  .permit-intro .eyebrow, .permit-results-heading .eyebrow, .permit-method .eyebrow {
+    margin-bottom: .8rem; color: var(--accent-hover); font-family: var(--mono);
+    font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .permit-intro h1 { margin: 0 0 1.3rem; font-family: var(--serif); font-size: clamp(3.5rem, 10vw, 7.5rem); font-weight: 500; letter-spacing: -.065em; line-height: .92; }
+  .permit-deck { max-width: 760px; color: var(--text-secondary); font-size: clamp(1.1rem, 2.4vw, 1.45rem); line-height: 1.55; }
+  .source-line { display: flex; margin-top: 2rem; align-items: center; gap: 1rem; color: var(--text-muted); font-family: var(--mono); font-size: .68rem; }
+  button, select, input { font: inherit; }
+  button { padding: .5rem .75rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+  button:hover { border-color: var(--accent-hover); color: var(--accent-hover); }
+  .permit-controls { display: grid; padding: 1.5rem; border: 1px solid var(--border); background: var(--surface); grid-template-columns: 11rem 13rem minmax(16rem, 1fr) auto; gap: 1rem; align-items: end; }
+  .permit-controls label { color: var(--text-muted); font-family: var(--mono); font-size: .64rem; letter-spacing: .05em; text-transform: uppercase; }
+  .permit-controls select, .permit-controls input[type="search"] { width: 100%; margin-top: .45rem; padding: .75rem; border: 1px solid var(--border); border-radius: 0; background: var(--background); color: var(--text); font-family: var(--sans); font-size: .88rem; letter-spacing: 0; text-transform: none; }
+  .permit-checkbox { display: flex; min-height: 43px; align-items: center; gap: .55rem; color: var(--text-secondary) !important; font-family: var(--sans) !important; font-size: .82rem !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .permit-checkbox input { accent-color: var(--accent-hover); }
+  .permit-stats { display: grid; margin: 2rem 0 clamp(4rem, 8vw, 6rem); border-block: 1px solid var(--border); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .permit-stats div { padding: 1.5rem; border-left: 1px solid var(--border); }
+  .permit-stats div:last-child { border-right: 1px solid var(--border); }
+  .permit-stats dt { margin-bottom: .55rem; color: var(--text-muted); font-family: var(--mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; }
+  .permit-stats dd { margin: 0; font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.04em; line-height: 1; }
+  .permit-results-heading { display: grid; margin-bottom: 2rem; grid-template-columns: 1fr minmax(18rem, .7fr); gap: 2rem; align-items: end; }
+  .permit-results-heading h2 { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.7rem); font-weight: 500; letter-spacing: -.05em; }
+  .permit-results-heading > p { margin: 0; color: var(--text-muted); font-size: .82rem; line-height: 1.6; }
+  .permit-list { border-top: 1px solid var(--border); }
+  .permit-row { display: grid; padding: 1.3rem 0; border-bottom: 1px solid var(--border); grid-template-columns: minmax(13rem, 1.1fr) minmax(15rem, 1.5fr) 8rem 7rem; gap: 1.5rem; align-items: start; }
+  .permit-address { margin: 0 0 .25rem; font-weight: 600; }
+  .permit-number, .permit-type, .permit-date, .permit-source-status { color: var(--text-muted); font-family: var(--mono); font-size: .64rem; letter-spacing: .03em; }
+  .permit-scope { margin: 0; color: var(--text-secondary); font-size: .88rem; line-height: 1.55; }
+  .permit-category { display: inline-block; margin-top: .55rem; padding: .2rem .4rem; border: 1px solid var(--border); color: var(--accent-hover); font-family: var(--mono); font-size: .58rem; letter-spacing: .04em; text-transform: uppercase; }
+  .permit-status { display: block; margin-bottom: .3rem; font-size: .82rem; font-weight: 600; }
+  .permit-status::before { content: ""; display: inline-block; width: .48rem; height: .48rem; margin-right: .45rem; border-radius: 50%; background: #997657; }
+  .permit-status[data-state="Active"]::before { background: #4d806c; }
+  .permit-status[data-state="Complete"]::before { background: #6f716f; }
+  .permit-link { color: var(--text); font-size: .8rem; text-underline-offset: .2em; }
+  .permit-loading, .permit-empty { padding: 3rem 0; color: var(--text-muted); }
+  .permit-method { display: grid; margin-top: clamp(4rem, 8vw, 7rem); padding: clamp(2rem, 5vw, 3.5rem); background: #eee9e2; grid-template-columns: minmax(16rem, .9fr) 1fr; gap: clamp(2rem, 6vw, 5rem); }
+  .permit-method h2 { margin: 0; font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.08; }
+  .permit-method > p { margin: 0; color: var(--text-secondary); line-height: 1.75; }
+  @media (max-width: 900px) {
+    .permit-controls { grid-template-columns: 1fr 1fr; }
+    .permit-row { grid-template-columns: 1fr 1fr; }
+    .permit-results-heading, .permit-method { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .permit-controls, .permit-stats { grid-template-columns: 1fr; }
+    .permit-stats div, .permit-stats div:last-child { border-right: 1px solid var(--border); }
+    .permit-row { grid-template-columns: 1fr; gap: .8rem; }
+  }
+</style>
+
+<script is:inline>
+  const SOURCE = 'https://services2.arcgis.com/emqdvAOVfTSmahz0/arcgis/rest/services/Permits/FeatureServer/0/query';
+  const fields = 'Number,ApplicationDate,IssueDate,LastInspectionDate,CompleteDate,FinalizeDate,LastChangedOn,Status,Type,Description,ValuationValue,Address,URL,Completed';
+  let permits = [];
+
+  const $ = (selector) => document.querySelector(selector);
+  const date = (ms) => ms ? new Date(ms).toISOString().slice(0, 10) : '';
+  const prettyDate = (value) => value ? new Date(value + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+  const money = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number(value) || 0);
+  const escapeHtml = (value = '') => String(value).replace(/[&<>'"]/g, (character) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' })[character]);
+
+  function category(record) {
+    const text = (record.sourceType + ' ' + record.description).toLowerCase();
+    if (/new (single|multi|commercial|residential)|new construction|single family detached/.test(text) && !/remodel|addition|alter/.test(text)) return 'New construction';
+    if (/kitchen|bath|interior|whole house|remodel|renovation|tenant/.test(text)) return 'Interior renovation';
+    if (/addition|porch|enclosure|deck|garage|fence/.test(text)) return 'Addition / exterior';
+    if (/roof|window|siding|sheathing/.test(text)) return 'Envelope / roof';
+    if (/pool|outdoor kitchen|spa/.test(text)) return 'Pool / outdoor';
+    if (/hvac|duct|mechanical/.test(text)) return 'Mechanical';
+    if (/electric|service upgrade|panel/.test(text)) return 'Electrical';
+    if (/plumb|sewer|water heater/.test(text)) return 'Plumbing';
+    return 'Other modification';
+  }
+
+  function status(record) {
+    const raw = (record.rawStatus || '').toLowerCase();
+    if (record.completeDate || /final|complete|closed|certificate/.test(raw)) return 'Complete';
+    if (/issued|active|inspection|approved|pending|open/.test(raw)) return 'Active';
+    return 'Unknown';
+  }
+
+  function visibleRecords() {
+    const cutoff = new Date();
+    cutoff.setMonth(cutoff.getMonth() - Number($('#lookback').value));
+    const query = $('#search').value.toLowerCase();
+    const selectedStatus = $('#status').value;
+    return permits
+      .map((record) => ({ ...record, category: category(record), normalizedStatus: status(record) }))
+      .filter((record) => new Date(record.date) >= cutoff)
+      .filter((record) => !/exempt plat|subdivision plan|development plan|master plan|encroachment permit/i.test(record.sourceType))
+      .filter((record) => !$('#exclude-new').checked || record.category !== 'New construction')
+      .filter((record) => selectedStatus === 'all' || record.normalizedStatus === selectedStatus)
+      .filter((record) => !query || (record.address + ' ' + record.permit + ' ' + record.description + ' ' + record.sourceType).toLowerCase().includes(query));
+  }
+
+  function render() {
+    const records = visibleRecords();
+    $('#result-count').textContent = records.length.toLocaleString();
+    $('#metric-count').textContent = records.length.toLocaleString();
+    $('#metric-active').textContent = records.filter((record) => record.normalizedStatus === 'Active').length.toLocaleString();
+    $('#metric-value').textContent = money(records.reduce((sum, record) => sum + (Number(record.value) || 0), 0));
+    $('#metric-stale').textContent = records.filter((record) => record.normalizedStatus !== 'Complete' && (Date.now() - new Date(record.updated)) / 86400000 > 90).length.toLocaleString();
+
+    $('#permit-list').innerHTML = records.length ? records.map((record) => `
+      <article class="permit-row">
+        <div>
+          <p class="permit-address">${escapeHtml(record.address)}</p>
+          <span class="permit-number">${escapeHtml(record.permit)}</span>
+        </div>
+        <div>
+          <p class="permit-scope">${escapeHtml(record.description)}</p>
+          <span class="permit-category">${escapeHtml(record.category)}</span>
+        </div>
+        <div>
+          <span class="permit-date">Applied ${prettyDate(record.date)}</span>
+          <p class="permit-type">${escapeHtml(record.sourceType)}</p>
+        </div>
+        <div>
+          <span class="permit-status" data-state="${record.normalizedStatus}">${record.normalizedStatus}</span>
+          <span class="permit-source-status">Town: ${escapeHtml(record.rawStatus)}</span>
+          ${record.sourceUrl ? `<p><a class="permit-link" href="${escapeHtml(record.sourceUrl)}" target="_blank" rel="noopener">Official record</a></p>` : ''}
+        </div>
+      </article>
+    `).join('') : '<p class="permit-empty">No permits match these filters.</p>';
+  }
+
+  async function loadPermits() {
+    $('#sync-status').textContent = 'Loading official Town records…';
+    $('#refresh').disabled = true;
+    try {
+      const cutoff = new Date();
+      cutoff.setMonth(cutoff.getMonth() - 24);
+      const params = new URLSearchParams({
+        where: `ApplicationDate >= DATE '${cutoff.toISOString().slice(0, 10)}'`,
+        outFields: fields,
+        orderByFields: 'ApplicationDate DESC',
+        resultRecordCount: '2000',
+        returnGeometry: 'false',
+        f: 'json'
+      });
+      const response = await fetch(SOURCE + '?' + params);
+      if (!response.ok) throw new Error('Town feed returned ' + response.status);
+      const data = await response.json();
+      if (data.error) throw new Error(data.error.message || 'Town query failed');
+      permits = (data.features || []).map(({ attributes: a }) => ({
+        permit: a.Number || 'Unnumbered',
+        address: a.Address || 'Address unavailable',
+        date: date(a.ApplicationDate),
+        issueDate: date(a.IssueDate),
+        inspectionDate: date(a.LastInspectionDate),
+        completeDate: date(a.CompleteDate || a.FinalizeDate),
+        updated: date(a.LastInspectionDate || a.LastChangedOn || a.CompleteDate || a.IssueDate || a.ApplicationDate),
+        description: a.Description || 'No description supplied',
+        rawStatus: (a.CompleteDate || a.FinalizeDate || a.Completed === 1) ? 'Completed' : (a.Status || 'Unknown'),
+        sourceType: a.Type || '',
+        value: a.ValuationValue || 0,
+        sourceUrl: a.URL || ''
+      }));
+      $('#sync-status').textContent = 'Live · ' + permits.length.toLocaleString() + ' Town records loaded · ' + new Date().toLocaleString();
+      render();
+    } catch (error) {
+      $('#sync-status').textContent = 'The Town feed could not be loaded: ' + error.message;
+      $('#permit-list').innerHTML = '<p class="permit-empty">Live data is temporarily unavailable. Try refresh or open the Town permit finder.</p>';
+    } finally {
+      $('#refresh').disabled = false;
+    }
+  }
+
+  ['lookback', 'status', 'exclude-new'].forEach((id) => $('#' + id).addEventListener('change', render));
+  $('#search').addEventListener('input', render);
+  $('#refresh').addEventListener('click', loadPermits);
+  loadPermits();
+</script>
