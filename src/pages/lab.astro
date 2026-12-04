@@ -12,6 +12,7 @@ const models = [
   { name: 'Qwen3-Coder 30B', lane: 'Large coder', context: 'Opt-in', role: 'A larger coding worker that runs alone for demanding development tasks' },
   { name: 'Qwen3.5 27B', lane: 'Large strong', context: 'Opt-in', role: 'A larger reasoning and vision worker reserved for difficult bounded jobs' },
   { name: 'L3 8B Stheno v3.2', lane: 'Experimental', context: 'Outside router', role: 'A storytelling model kept separate from the production worker roster' },
+  { name: 'Qwen3-Coder 30B Abliterated', lane: 'Security', context: 'Isolated', role: 'A dedicated checkpoint serving the constrained PR-NYT Kali environment from a separate model store' },
 ];
 
 const mcpTools = [
@@ -63,33 +64,33 @@ const mcpTools = [
             <p class="eyebrow">Local intelligence</p>
             <h2>Running AI locally</h2>
             <p>
-              Six base model weights live on the Mac, exposed through eight Ollama tags. Three smaller models handle
-              routine automatic routing, two larger workers are available for exclusive opt-in jobs, and one model
-              stays outside the production router for experiments.
+              Seven base model weights live across two isolated stores on the Mac, exposed through nine Ollama tags.
+              Three smaller models handle routine automatic routing, two larger workers are available for exclusive
+              opt-in jobs, one supports experiments, and one is dedicated to the security environment.
             </p>
           </div>
         </header>
 
         <dl class="lab-stats" aria-label="Local AI summary">
-          <div><dt>Base models</dt><dd>6</dd></div>
-          <div><dt>Ollama tags</dt><dd>8</dd></div>
+          <div><dt>Base models</dt><dd>7</dd></div>
+          <div><dt>Ollama tags</dt><dd>9</dd></div>
           <div><dt>Custom MCP tools</dt><dd>6</dd></div>
-          <div><dt>Model storage</dt><dd>51 <small>GB</small></dd></div>
+          <div><dt>Model storage</dt><dd>68 <small>GB</small></dd></div>
         </dl>
 
         <section class="lab-detail-block" aria-labelledby="model-roster-title">
           <div class="lab-detail-heading">
             <h3 id="model-roster-title">One model stack, several rosters</h3>
             <p>
-              I track the system in a few different ways. The installed roster records six base models stored on the
-              Mac. Ollama exposes them through eight tags because two models have alternate configurations. The working
-              roster has three automatic lanes—fast, coder, and strong—plus two opt-in large lanes. The experimental
-              model remains installed without joining the production router.
+              I track the system in a few different ways. The installed roster records seven base models across the
+              personal and security stores. Ollama exposes them through nine tags because two personal models have
+              alternate configurations. The working roster has three automatic lanes—fast, coder, and strong—plus two
+              opt-in large lanes. Experimental and security models remain outside that production router.
             </p>
           </div>
           <div class="lab-model-grid">
             {models.map((model) => (
-              <article class="lab-model-card">
+              <article class:list={['lab-model-card', { 'lab-model-card-security': model.lane === 'Security' }]}>
                 <div class="lab-model-meta"><span>{model.lane}</span><span>{model.context}</span></div>
                 <h4>{model.name}</h4>
                 <p>{model.role}</p>
@@ -148,7 +149,7 @@ const mcpTools = [
         <section class="lab-callout lab-callout-security" aria-labelledby="security-lab-title">
           <div>
             <p class="eyebrow">Isolated security environment</p>
-            <h3 id="security-lab-title">A constrained Kali workspace with an <code>abliterated</code> model.</h3>
+            <h3 id="security-lab-title">A constrained Kali workspace with an abliterated model.</h3>
           </div>
           <p>
             PR-NYT pairs an ARM64 Kali virtual machine with a dedicated Qwen3-Coder 30B abliterated checkpoint. The

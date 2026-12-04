@@ -814,6 +814,13 @@ p {
   background: var(--background);
 }
 
+.lab-model-card-security {
+  min-height: auto;
+  grid-column: 1 / -1;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
 .lab-model-meta {
   display: flex;
   margin-bottom: 1.25rem;
@@ -967,13 +974,6 @@ p {
 .lab-callout-security {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
   background: color-mix(in srgb, var(--accent) 7%, var(--surface));
-}
-
-.lab-callout-security code {
-  color: var(--accent-hover);
-  font-family: var(--mono);
-  font-size: 0.78em;
-  font-weight: 600;
 }
 
 .lab-callout-muted {

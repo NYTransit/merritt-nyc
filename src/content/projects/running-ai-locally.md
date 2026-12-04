@@ -1,6 +1,6 @@
 ---
 title: Running AI Locally
-description: Six local base models, five pressure-aware worker lanes, six custom MCP tools, and self-hosted web research on a 32 GB Mac mini.
+description: Seven local base models across personal and isolated security stores, five pressure-aware worker lanes, and six custom MCP tools on a 32 GB Mac mini.
 category: Lab
 year: 2026
 status: Active
