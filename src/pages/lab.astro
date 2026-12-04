@@ -145,6 +145,20 @@ const mcpTools = [
           </p>
         </section>
 
+        <section class="lab-callout lab-callout-security" aria-labelledby="security-lab-title">
+          <div>
+            <p class="eyebrow">Isolated security environment</p>
+            <h3 id="security-lab-title">A constrained Kali workspace with an <code>abliterated</code> model.</h3>
+          </div>
+          <p>
+            PR-NYT pairs an ARM64 Kali virtual machine with a dedicated Qwen3-Coder 30B abliterated checkpoint. The
+            model runs natively on the Mac with Metal acceleration while the VM remains an isolated client, separated
+            from the personal Ollama roster and pinned to its own model service. Security tooling is bounded by an
+            explicit policy gate, confirmed targets, command allowlists, timeouts, and audit logs—the isolation and
+            controls are the boundary, not the model prompt.
+          </p>
+        </section>
+
         <section class="lab-callout lab-callout-muted" aria-labelledby="photo-memory-title">
           <div>
             <p class="eyebrow">Also in the lab</p>

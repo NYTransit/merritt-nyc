@@ -964,6 +964,18 @@ p {
   gap: clamp(2rem, 5vw, 4rem);
 }
 
+.lab-callout-security {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+.lab-callout-security code {
+  color: var(--accent-hover);
+  font-family: var(--mono);
+  font-size: 0.78em;
+  font-weight: 600;
+}
+
 .lab-callout-muted {
   background: var(--surface);
   border: 1px solid var(--border);
