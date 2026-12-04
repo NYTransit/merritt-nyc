@@ -12,7 +12,7 @@ const models = [
   { name: 'Qwen3-Coder 30B', lane: 'Large coder', context: 'Opt-in', role: 'A larger coding worker that runs alone for demanding development tasks' },
   { name: 'Qwen3.5 27B', lane: 'Large strong', context: 'Opt-in', role: 'A larger reasoning and vision worker reserved for difficult bounded jobs' },
   { name: 'L3 8B Stheno v3.2', lane: 'Experimental', context: 'Outside router', role: 'A storytelling model kept separate from the production worker roster' },
-  { name: 'Qwen3-Coder 30B Abliterated', lane: 'Security', context: 'Isolated', role: 'A dedicated checkpoint serving the constrained PR-NYT Kali environment from a separate model store' },
+  { name: 'Abliterated Qwen3-Coder 30B', lane: 'Security', context: 'Isolated', role: 'A dedicated checkpoint serving the constrained PR-NYT Kali environment from a separate model store' },
 ];
 
 const mcpTools = [
@@ -149,7 +149,7 @@ const mcpTools = [
         <section class="lab-callout lab-callout-security" aria-labelledby="security-lab-title">
           <div>
             <p class="eyebrow">Isolated security environment</p>
-            <h3 id="security-lab-title">A constrained Kali workspace with an abliterated model.</h3>
+            <h3 id="security-lab-title">An abliterated model in a constrained Kali workspace.</h3>
           </div>
           <p>
             PR-NYT pairs an ARM64 Kali virtual machine with a dedicated Qwen3-Coder 30B abliterated checkpoint. The
