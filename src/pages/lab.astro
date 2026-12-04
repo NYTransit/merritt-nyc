@@ -9,7 +9,9 @@ const models = [
   { name: 'Llama 3.2 3B', lane: 'Fast', context: '4K', role: 'Extraction, classification, tagging, and short rewrites' },
   { name: 'Qwen2.5-Coder 7B', lane: 'Coder', context: '8K', role: 'Code and structured transformations' },
   { name: 'Qwen3.5 9B', lane: 'Strong', context: '16K', role: 'Research synthesis, long documents, and ambiguous work' },
-  { name: 'L3 8B Stheno v3.2', lane: 'Experimental', context: '—', role: 'A separate quantized model kept outside the production router' },
+  { name: 'Qwen3-Coder 30B', lane: 'Large coder', context: 'Opt-in', role: 'A larger coding worker that runs alone for demanding development tasks' },
+  { name: 'Qwen3.5 27B', lane: 'Large strong', context: 'Opt-in', role: 'A larger reasoning and vision worker reserved for difficult bounded jobs' },
+  { name: 'L3 8B Stheno v3.2', lane: 'Experimental', context: 'Outside router', role: 'A storytelling model kept separate from the production worker roster' },
 ];
 
 const mcpTools = [
@@ -61,27 +63,28 @@ const mcpTools = [
             <p class="eyebrow">Local intelligence</p>
             <h2>Running AI locally</h2>
             <p>
-              Four model weights live on the Mac, exposed through six Ollama tags. Three of them form a
-              pressure-aware specialist router; the fourth stays available for experiments.
+              Six base model weights live on the Mac, exposed through eight Ollama tags. Three smaller models handle
+              routine automatic routing, two larger workers are available for exclusive opt-in jobs, and one model
+              stays outside the production router for experiments.
             </p>
           </div>
         </header>
 
         <dl class="lab-stats" aria-label="Local AI summary">
-          <div><dt>Model weights</dt><dd>4</dd></div>
-          <div><dt>Router lanes</dt><dd>3</dd></div>
+          <div><dt>Base models</dt><dd>6</dd></div>
+          <div><dt>Ollama tags</dt><dd>8</dd></div>
           <div><dt>Custom MCP tools</dt><dd>6</dd></div>
-          <div><dt>Installed weights</dt><dd>18.2 <small>GB</small></dd></div>
+          <div><dt>Model storage</dt><dd>51 <small>GB</small></dd></div>
         </dl>
 
         <section class="lab-detail-block" aria-labelledby="model-roster-title">
           <div class="lab-detail-heading">
             <h3 id="model-roster-title">One model stack, several rosters</h3>
             <p>
-              I track the system in a few different ways. The installed roster records the four model weights stored
-              on the Mac. Ollama exposes those weights through six tags. The router keeps a smaller working roster—fast,
-              coder, and strong—and assigns each job according to its needs and the machine’s available memory.
-              Experimental models remain installed without joining the production router.
+              I track the system in a few different ways. The installed roster records six base models stored on the
+              Mac. Ollama exposes them through eight tags because two models have alternate configurations. The working
+              roster has three automatic lanes—fast, coder, and strong—plus two opt-in large lanes. The experimental
+              model remains installed without joining the production router.
             </p>
           </div>
           <div class="lab-model-grid">
@@ -105,7 +108,9 @@ const mcpTools = [
               <li><strong>Fast lane</strong><span>Llama 3.2 3B · 4K context</span></li>
               <li><strong>Coder lane</strong><span>Qwen2.5-Coder 7B · 8K context</span></li>
               <li><strong>Strong lane</strong><span>Qwen3.5 9B · 16K, or 32K while exclusive</span></li>
-              <li><strong>Admission control</strong><span>Up to three simultaneous jobs with memory-pressure gates</span></li>
+              <li><strong>Large coder</strong><span>Qwen3-Coder 30B · opt-in and exclusive</span></li>
+              <li><strong>Large strong</strong><span>Qwen3.5 27B · opt-in and exclusive</span></li>
+              <li><strong>Admission control</strong><span>Up to three small jobs, or one large job with the other workers unloaded</span></li>
             </ul>
             <p class="lab-footnote">
               Routing and memory checks are recorded locally for operational review. New inference pauses under
