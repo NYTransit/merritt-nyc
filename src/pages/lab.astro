@@ -46,7 +46,7 @@ const mcpTools = [
     </figure>
 
     <aside class="lab-snapshot-note" aria-label="Inventory scope">
-      <span>Inventory snapshot · October 2026</span>
+      <span>Inventory snapshot · December 2026</span>
       <p>
         Measured locally and summarized for the public web. Private addresses, credentials, account names, and media
         titles are intentionally omitted.
@@ -76,8 +76,13 @@ const mcpTools = [
 
         <section class="lab-detail-block" aria-labelledby="model-roster-title">
           <div class="lab-detail-heading">
-            <h3 id="model-roster-title">The model roster</h3>
-            <p>Small models, routed by the shape of the job.</p>
+            <h3 id="model-roster-title">One model stack, several rosters</h3>
+            <p>
+              I track the system in a few different ways. The installed roster records the four model weights stored
+              on the Mac. Ollama exposes those weights through six tags. The router keeps a smaller working roster—fast,
+              coder, and strong—and assigns each job according to its needs and the machine’s available memory.
+              Experimental models remain installed without joining the production router.
+            </p>
           </div>
           <div class="lab-model-grid">
             {models.map((model) => (
@@ -103,8 +108,8 @@ const mcpTools = [
               <li><strong>Admission control</strong><span>Up to three simultaneous jobs with memory-pressure gates</span></li>
             </ul>
             <p class="lab-footnote">
-              The current 30-day routing log records 55 lane selections with no routing failures. New inference pauses
-              under elevated memory pressure or when available memory falls below 2 GB.
+              Routing and memory checks are recorded locally for operational review. New inference pauses under
+              elevated memory pressure or when available memory falls below 2 GB.
             </p>
           </section>
 
@@ -144,6 +149,7 @@ const mcpTools = [
             A native Swift 6 macOS prototype for read-only Photos inventory, local SQLite metadata, and model-versioned
             vector search. The app is deliberately offline: Photos stays untouched, previews are not persisted, and
             production semantic search remains an experiment rather than a finished claim.
+            <a class="quiet-link" href="/photo-memory/">Read about the idea and share your reaction.</a>
           </p>
         </section>
       </article>
