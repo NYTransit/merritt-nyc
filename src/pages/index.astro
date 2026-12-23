@@ -1,6 +1,6 @@
 ---
 import collectionImage from '../assets/images/collection-placeholder.jpg';
-import labImage from '../assets/images/lab-placeholder.jpg';
+import labImage from '../assets/images/lab-workbench.jpg';
 import newYorkImage from '../assets/images/new-york-placeholder.jpg';
 import Hero from '../components/Hero.astro';
 import SectionTile from '../components/SectionTile.astro';
@@ -34,7 +34,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         description="AI, Macs, home servers and experiments."
         href="/lab/"
         image={labImage}
-        alt="A computer science workbench with servers, circuit boards and code displays, used as an editorial placeholder"
+        placeholder={false}
+        alt="The Lab’s Mac computers on wooden shelves beneath a framed I, Robot cover"
         index="01"
       />
       <SectionTile

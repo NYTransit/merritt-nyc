@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import labImage from '../assets/images/lab-placeholder.jpg';
+import labImage from '../assets/images/lab-workbench.jpg';
+import labSocial from '../assets/images/lab-social.jpg';
 import PageIntro from '../components/PageIntro.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -28,6 +29,9 @@ const mcpTools = [
 
 <BaseLayout
   title="The Lab | MERRITT.NYC"
+  socialImage={labSocial}
+  socialImageWide={true}
+  socialImageAlt="The Lab’s Mac workbench beneath a framed I, Robot cover"
   description="Brian Merritt's local AI stack, Mac setup, home network, and media server—measured on the machines themselves."
 >
   <div class="page-shell lab-page">
@@ -45,13 +49,13 @@ const mcpTools = [
     <figure class="editorial-figure editorial-feature lab-feature">
       <Image
         src={labImage}
-        alt="A computer science workbench with servers, circuit boards and code displays, used as an editorial placeholder"
+        alt="Two silver Mac computers and external drives on wooden shelves beneath a framed I, Robot cover"
         widths={[640, 960, 1280, 1800]}
         sizes="(max-width: 1180px) calc(100vw - 40px), 1100px"
         format="webp"
         loading="eager"
       />
-      <figcaption>Editorial placeholder — the actual machines are quieter, smaller, and considerably less cinematic.</figcaption>
+      <figcaption>The Lab’s Mac workbench beneath a framed I, Robot cover. Image retouched with AI for framing.</figcaption>
     </figure>
 
     <aside class="lab-snapshot-note" aria-label="Inventory scope">

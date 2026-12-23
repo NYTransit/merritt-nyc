@@ -11,9 +11,10 @@ interface Props {
   alt: string;
   index: string;
   wide?: boolean;
+  placeholder?: boolean;
 }
 
-const { title, description, href, image, alt, index, wide = false } = Astro.props;
+const { title, description, href, image, alt, index, wide = false, placeholder = true } = Astro.props;
 const resolvedHref = withBase(href);
 ---
 
@@ -28,7 +29,7 @@ const resolvedHref = withBase(href);
         format="webp"
         loading="lazy"
       />
-      <span class="placeholder-label">Editorial placeholder</span>
+      {placeholder && <span class="placeholder-label">Editorial placeholder</span>}
     </div>
     <div class="tile-caption">
       <span class="tile-index" aria-hidden="true">{index}</span>
