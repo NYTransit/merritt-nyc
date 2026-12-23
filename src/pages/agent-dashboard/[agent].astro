@@ -1,0 +1,42 @@
+---
+import FleetLayout from '../../layouts/FleetLayout.astro';
+import FleetIcon from '../../components/FleetIcon.astro';
+import { agents, type FleetAgent } from '../../data/fleet';
+import { withBase } from '../../utils/paths';
+export function getStaticPaths() {
+  return agents.map((agent) => ({ params: { agent: agent.id }, props: { agent } }));
+}
+interface Props { agent: FleetAgent; }
+const { agent } = Astro.props;
+const next = agents.find((a) => a.id === agent.next)!;
+const number = agents.findIndex((a) => a.id === agent.id) + 1;
+---
+<FleetLayout title={agent.name + ' · Agent Fleet | MERRITT.NYC'} description={agent.description}>
+  <div class="fleet-wrap">
+    <nav class="fleet-breadcrumb" aria-label="Breadcrumb">
+      <a href={withBase('/agent-dashboard/')}>Agent Fleet</a><span aria-hidden="true">/</span><span aria-current="page">{agent.name}</span>
+    </nav>
+    <header class="fleet-profile-head">
+      <div class="fleet-profile-icon"><FleetIcon name={agent.id} /></div>
+      <div><p class="fleet-kicker">Agent file / {String(number).padStart(2, '0')}</p><h1>{agent.name}<span class="fleet-title-dot">.</span></h1><p>{agent.role} · {agent.specialty}</p></div>
+    </header>
+    <div class="fleet-profile-grid">
+      <section class="fleet-detail-panel">
+        <p class="fleet-kicker">Mission</p><h2>What this agent does</h2><p>{agent.description}</p>
+        <div class="fleet-io">
+          <div><h3>Inputs</h3><ul>{agent.inputs.map((item) => <li>{item}</li>)}</ul></div>
+          <div><h3>Outputs</h3><ul>{agent.outputs.map((item) => <li>{item}</li>)}</ul></div>
+        </div>
+      </section>
+      <aside class="fleet-detail-panel fleet-lesson">
+        <p class="fleet-kicker">Field notes</p><h2>Example highlight</h2><p>{agent.example}</p>
+        <div class="fleet-lesson-divider"></div><h3>Takeaway</h3><p>{agent.lesson}</p>
+      </aside>
+    </div>
+    <section class="fleet-next">
+      <div><p class="fleet-kicker">Next in the crew</p><h2>{next.name}</h2><p>{next.role}</p></div>
+      <a class="fleet-dark-link" href={withBase('/agent-dashboard/' + next.id + '/')}>View agent <span aria-hidden="true">→</span></a>
+    </section>
+    <p class="fleet-privacy-note">Example highlights describe the workflow and contain no live task data.</p>
+  </div>
+</FleetLayout>

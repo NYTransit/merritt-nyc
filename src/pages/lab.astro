@@ -4,6 +4,7 @@ import labImage from '../assets/images/lab-placeholder.jpg';
 import PageIntro from '../components/PageIntro.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
 
 const models = [
   { name: 'Llama 3.2 3B', lane: 'Fast', context: '4K', role: 'Extraction, classification, tagging, and short rewrites' },
@@ -35,6 +36,11 @@ const mcpTools = [
       title="The Lab."
       subtitle="Local models, small protocols, useful machines—and the network tying them together."
     />
+
+    <aside class="lab-snapshot-note" aria-label="Agent Fleet field guide">
+      <span>New field guide</span>
+      <p>Meet the AI engineering crew and explore its workflow. <a href={withBase('/agent-dashboard/')}>Open Agent Fleet →</a></p>
+    </aside>
 
     <figure class="editorial-figure editorial-feature lab-feature">
       <Image

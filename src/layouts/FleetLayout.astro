@@ -1,0 +1,10 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import socialImage from '../assets/images/fleet-social.jpg';
+import '../styles/fleet.css';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+---
+<BaseLayout title={title} description={description} socialImage={socialImage} socialImageWide={true} socialImageAlt="Graphic-novel field operative with a phone and laptop for the Agent Fleet field guide">
+  <div class="fleet-site"><slot /></div>
+</BaseLayout>

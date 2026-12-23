@@ -13,19 +13,21 @@ interface Props {
   description?: string;
   socialImage?: ImageMetadata;
   socialImageAlt?: string;
+  socialImageWide?: boolean;
 }
 
 const {
   title = site.defaultTitle,
   description = site.defaultDescription,
   socialImage,
+  socialImageWide = false,
   socialImageAlt = 'A black-and-white tree-lined Manhattan street',
 } = Astro.props;
 
 const canonical = new URL(withoutBase(Astro.url.pathname), site.url);
 const socialImageSource = socialImage ?? heroImage;
-const socialImageWidth = socialImage ? 1024 : 1200;
-const socialImageHeight = socialImage ? 1024 : 630;
+const socialImageWidth = socialImage && !socialImageWide ? 1024 : 1200;
+const socialImageHeight = socialImage && !socialImageWide ? 1024 : 630;
 const optimizedSocialImage = await getImage({
   src: socialImageSource,
   width: socialImageWidth,
