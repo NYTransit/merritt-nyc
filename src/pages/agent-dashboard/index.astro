@@ -1,0 +1,64 @@
+---
+import FleetLayout from '../../layouts/FleetLayout.astro';
+import FleetIcon from '../../components/FleetIcon.astro';
+import { agents, exampleActivity } from '../../data/fleet';
+import { withBase } from '../../utils/paths';
+---
+<FleetLayout title="Agent Fleet | MERRITT.NYC" description="Explore the AI agent crew, their roles, and the infrastructure behind a local engineering fleet.">
+  <div class="fleet-wrap">
+    <section class="fleet-hero" aria-labelledby="fleet-title">
+      <div class="fleet-hero-copy">
+        <p class="fleet-kicker"><span class="fleet-signal"></span> The Lab / Field guide 001</p>
+        <h1 id="fleet-title">Agent Fleet<span class="fleet-title-dot">.</span></h1>
+        <p class="fleet-lede">Meet the crew behind an AI engineering workflow. Explore each specialist, follow a task through the system, and see how the pieces fit together.</p>
+        <a class="fleet-hero-link" href="#crew">Meet the crew <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="fleet-hero-art">
+        <img src={withBase('/fleet-operative.webp')} alt="Graphic-novel field operative working on a laptop while using a phone" width="1440" height="960" />
+      </div>
+    </section>
+    <div class="fleet-context"><span class="fleet-context-dot"></span> Educational field guide <span class="fleet-context-divider">/</span> Static overview</div>
+
+    <section class="fleet-section" id="crew" aria-labelledby="crew-title">
+      <div class="fleet-section-head">
+        <div><p class="fleet-kicker">01 / The roster</p><h2 id="crew-title">Meet the agents</h2></div>
+        <p>Choose an agent to explore its job, inputs, outputs and lessons.</p>
+      </div>
+      <div class="fleet-roster">
+        {agents.map((agent, index) => (
+          <a class="fleet-card" href={withBase('/agent-dashboard/' + agent.id + '/')}>
+            <div class="fleet-card-top"><span class="fleet-icon"><FleetIcon name={agent.id} /></span><span class="fleet-index">{String(index + 1).padStart(2, '0')} / 09</span></div>
+            <p class="fleet-card-role">{agent.role}</p>
+            <h3>{agent.name}</h3>
+            <p class="fleet-card-description">{agent.specialty}</p>
+            <span class="fleet-card-link">Explore profile <span aria-hidden="true">↗</span></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="fleet-section" aria-labelledby="activity-title">
+      <div class="fleet-section-head">
+        <div><p class="fleet-kicker">02 / Mission sequence</p><h2 id="activity-title">Follow an example task</h2></div>
+        <p>Illustrative activity showing how work moves between specialists.</p>
+      </div>
+      <div class="fleet-activity">
+        {exampleActivity.map((item, index) => {
+          const agent = agents.find((a) => a.id === item.agent)!;
+          return (
+            <a class="fleet-activity-card" href={withBase('/agent-dashboard/' + agent.id + '/')}>
+              <span class="fleet-step">STEP {String(index + 1).padStart(2, '0')}</span>
+              <strong>{item.title}</strong><p>{item.detail}</p>
+              <span class="fleet-activity-agent"><FleetIcon name={agent.id} /> {agent.name} <span aria-hidden="true">↗</span></span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+    <section class="fleet-infra-banner">
+      <div><p class="fleet-kicker">03 / Under the hood</p><h2>The infrastructure</h2><p>Explore the coordinator, local models, Git isolation, validation and shared knowledge.</p></div>
+      <a class="fleet-dark-link" href={withBase('/agent-dashboard/infrastructure/')}>Explore the architecture <span aria-hidden="true">→</span></a>
+    </section>
+    <p class="fleet-privacy-note">This field guide uses curated examples. It has no connection to private tasks, repositories, logs or live agent services.</p>
+  </div>
+</FleetLayout>

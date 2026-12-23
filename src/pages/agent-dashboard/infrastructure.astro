@@ -1,0 +1,20 @@
+---
+import FleetLayout from '../../layouts/FleetLayout.astro';
+import { infrastructure } from '../../data/fleet';
+import { withBase } from '../../utils/paths';
+---
+<FleetLayout title="Fleet Infrastructure | MERRITT.NYC" description="A high-level walkthrough of the systems supporting the Agent Fleet.">
+  <div class="fleet-wrap">
+    <nav class="fleet-breadcrumb" aria-label="Breadcrumb"><a href={withBase('/agent-dashboard/')}>Agent Fleet</a><span aria-hidden="true">/</span><span aria-current="page">Infrastructure</span></nav>
+    <header class="fleet-infra-head"><p class="fleet-kicker">Architecture / Field guide</p><h1>Under the hood<span class="fleet-title-dot">.</span></h1><p>How ideas become reviewable changes, and how lessons return to the crew.</p></header>
+    <div class="fleet-flow" aria-label="Workflow stages">
+      {['Scope', 'Build', 'Check', 'Review', 'Learn'].map((stage, index) => <div><span>{String(index + 1).padStart(2, '0')}</span><strong>{stage}</strong></div>)}
+    </div>
+    <section class="fleet-section" aria-labelledby="systems-title">
+      <div class="fleet-section-head"><div><p class="fleet-kicker">System components</p><h2 id="systems-title">The building blocks</h2></div></div>
+      <div class="fleet-systems">{infrastructure.map((item, index) => <article class="fleet-detail-panel"><p class="fleet-kicker">Module {String(index + 1).padStart(2, '0')}</p><h3>{item.name}</h3><p>{item.detail}</p></article>)}</div>
+    </section>
+    <p class="fleet-privacy-note">This architecture is intentionally high-level. Access details, private findings and operational configuration are omitted.</p>
+    <a class="fleet-dark-link" href={withBase('/agent-dashboard/')}>Back to the crew <span aria-hidden="true">→</span></a>
+  </div>
+</FleetLayout>
