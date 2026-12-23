@@ -1674,3 +1674,6 @@ p {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Keep the framed cover and both shelves visible in the Lab photograph. */
+.lab-feature img { aspect-ratio: 3 / 2; object-fit: contain; }
