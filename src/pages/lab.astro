@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import labImage from '../assets/images/lab-workbench.jpg';
-import labSocial from '../assets/images/lab-social.jpg';
+import labSocial from '../assets/images/lab-i-robot-cover.jpg';
 import PageIntro from '../components/PageIntro.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -30,8 +30,8 @@ const mcpTools = [
 <BaseLayout
   title="The Lab | MERRITT.NYC"
   socialImage={labSocial}
-  socialImageWide={true}
-  socialImageAlt="The Lab’s Mac workbench beneath a framed I, Robot cover"
+  socialImagePortrait={true}
+  socialImageAlt="Red I, Robot book cover by Isaac Asimov"
   description="Brian Merritt's local AI stack, Mac setup, home network, and media server—measured on the machines themselves."
 >
   <div class="page-shell lab-page">
