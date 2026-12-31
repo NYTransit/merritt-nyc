@@ -64,7 +64,7 @@ const mcpTools = [
           <div>
             <p class="eyebrow">Local intelligence</p>
             <h2>Meet the setup</h2>
-            <p>My M6 Mac mini runs the local models. Codex coordinates the work, and a router on the Mac picks a model for each task. When I’m writing code, I start with Muse.</p>
+            <p>Codex and Grok Build work together to coordinate each project. For each task, the router on my M6 Mac mini chooses between a local model and a frontier model. When I’m writing code, I start with Muse.</p>
           </div>
         </header>
 
@@ -82,7 +82,7 @@ const mcpTools = [
         <section class="lab-detail-block lab-roster" aria-labelledby="model-roster-title">
           <div class="lab-detail-heading">
             <h3 id="model-roster-title">The model roster</h3>
-            <p>I route everyday requests to Muse, Llama or Qwen3.5. I can bring in a larger model for
+            <p>For local work, I route everyday requests to Muse, Llama or Qwen3.5. I can bring in a larger model for
               a second opinion. Image search, descriptions and text recognition use their own specialists.</p>
           </div>
           <div class="lab-model-grid">
@@ -100,7 +100,7 @@ const mcpTools = [
           <section class="lab-detail-block" aria-labelledby="router-title">
             <div class="lab-detail-heading">
               <h3 id="router-title">Sharing 32 GB of memory</h3>
-              <p>A local router decides which jobs can share the Mac and which need it to themselves.</p>
+              <p>For jobs that run locally, the router decides which models can share memory and which need the Mac to themselves.</p>
             </div>
             <ul class="lab-fact-list">
               <li><strong>Parallel work</strong><span>Small jobs can share memory. The router checks what’s already loaded before starting another model.</span></li>
@@ -172,12 +172,12 @@ const mcpTools = [
           </div>
           <div class="routes">
             {[
-              ['Venture Labs', 'Founder workspace → Supabase queue → Mac mini → Workspace',
-               'The Venture Studio app runs on Render. A local worker picks up a job from Supabase. Fieldnote shapes the founder’s brief, Prism develops a visual direction and Stagecraft outlines a walkthrough. Proofline checks the structure against fixed rules before the result goes back.'],
+              ['Unearthed', 'Photos library → Core ML encoders → Local index → Search',
+               'The Mac app can run a search directly on the device. CLIP compares a phrase with indexed photos, InternVL3 drafts descriptions and SFace helps group pictures of the same person.'],
               ['The Grind', 'SAT practice content → Batch queue → Qwen3 4B → Review',
                'I split work on SAT practice material into small, independent jobs. The router can run up to four of these jobs together when memory allows. Interactive requests move ahead of queued background work.'],
-              ['Unearthed', 'Photos library → Core ML encoders → Local index → Search',
-               'The Mac app can run a search directly on the device. CLIP compares a phrase with indexed photos, InternVL3 drafts descriptions and SFace helps group pictures of the same person.']
+              ['Venture Lab', 'Founder workspace → Supabase queue → Mac mini → Workspace',
+               'The web app runs on Render. A local worker picks up a job from Supabase. Fieldnote shapes the founder’s brief, Prism develops a visual direction and Stagecraft outlines a walkthrough. Proofline checks the structure against fixed rules before the result goes back.'],
             ].map(([project,path,example],i) => (
               <details name="route" open={i === 0}>
                 <summary>{project}</summary>
@@ -218,7 +218,7 @@ const mcpTools = [
             </div>
             <ul class="lab-fact-list">
               <li><strong>Inference</strong><span>Native Muse Inference, Ollama and Core ML</span></li>
-              <li><strong>Development</strong><span>Codex, Python, Node/pnpm, Swift, and Git</span></li>
+              <li><strong>Development</strong><span>Codex, Grok Build, Python, Node/pnpm, Swift, and Git</span></li>
               <li><strong>Containers</strong><span>Docker and Colima for on-demand metasearch</span></li>
               <li><strong>Media tools</strong><span>FFmpeg for inspection, conversion, and measurement</span></li>
             </ul>
