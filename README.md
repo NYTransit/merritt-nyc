@@ -2,7 +2,7 @@
 
 The source for [merritt.nyc](https://merritt.nyc), a small editorial personal site for Brian Merritt.
 
-The site is built with Astro, generates static HTML, and is intended for free hosting on GitHub Pages. It has no backend, database, authentication, analytics, or runtime dependency on Brian's local machine.
+The site is built with Astro, generates static HTML, and is hosted on Render. It has no backend, database, authentication, analytics, or runtime dependency on Brian's local machine.
 
 ## Quick start
 
@@ -79,60 +79,12 @@ The four first-edition images are generated editorial placeholders, not personal
 
 Before removing a placeholder label, confirm that the replacement image is licensed or personally owned and deliberately approved for publication.
 
-## GitHub Pages deployment
+## Render deployment
 
-The workflow at `.github/workflows/deploy.yml` follows the current official Astro GitHub Pages pattern. Every push to `main` builds and deploys the static site.
-
-The initial deployment uses `DEPLOY_TARGET: github-project` so the temporary preview works at `https://nytransit.github.io/merritt-nyc/`. At the DNS cutover, change that value to `custom-domain` (or remove the variable), rebuild, and then attach `merritt.nyc` in Pages settings.
-
-1. Create a public repository named `merritt-nyc` under the intended GitHub account.
-2. Push this project to the repository's `main` branch.
-3. In **Settings → Pages**, choose **GitHub Actions** as the deployment source.
-4. Verify `merritt.nyc` in the GitHub account's Pages settings before attaching it to the repository.
-5. In the repository's Pages settings, set the custom domain to `merritt.nyc`.
-6. After DNS resolves and GitHub provisions the certificate, enable **Enforce HTTPS**.
-
-The project includes `public/CNAME`, but the custom-domain value in GitHub Pages settings should also be configured when publishing through GitHub Actions.
-
-## DNS handoff
-
-Do not change DNS until the repository has deployed successfully at its temporary `github.io` address.
-
-Before editing records, export or screenshot the entire current GoDaddy DNS zone. Preserve all email and verification records, especially:
-
-- Google MX records
-- SPF TXT records
-- DKIM TXT records
-- DMARC TXT records
-- Google verification records
-- unrelated subdomains
-
-For the website, GitHub currently documents four A records for the apex (`@`):
-
-```text
-185.199.108.153
-185.199.109.153
-185.199.110.153
-185.199.111.153
-```
-
-Optional IPv6 AAAA records:
-
-```text
-2606:50c0:8000::153
-2606:50c0:8001::153
-2606:50c0:8002::153
-2606:50c0:8003::153
-```
-
-Set `www` as a CNAME to `NYTransit.github.io`. Confirm these values against [GitHub's current custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) at the time of the change.
-
-After propagation, test:
-
-- `https://merritt.nyc`
-- `https://www.merritt.nyc`
-- inbound mail to the custom domain
-- outbound mail and SPF/DKIM/DMARC alignment
+Run `npm ci` and `npm run build` before publishing. The static output is in `dist/`.
+After pushing to `main`, check the `merritt-nyc` static site in Render. If the commit has
+not started deploying, choose **Manual Deploy → Deploy latest commit** after verifying
+the branch tip. Confirm the commit is live and check the changed page on [merritt.nyc](https://merritt.nyc/).
 
 ## Privacy checklist
 
