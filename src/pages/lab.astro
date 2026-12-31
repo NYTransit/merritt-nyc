@@ -9,12 +9,14 @@ import { withBase } from '../utils/paths';
 
 const models = [
   { name: 'Llama 3.2 3B', lane: 'Fast', context: '4K', role: 'Extraction, classification, tagging, and short rewrites' },
-  { name: 'Qwen2.5-Coder 7B', lane: 'Coder', context: '8K', role: 'Code and structured transformations' },
-  { name: 'Qwen3.5 9B', lane: 'Strong', context: '16K', role: 'Research synthesis, long documents, and ambiguous work' },
-  { name: 'Qwen3-Coder 30B', lane: 'Large coder', context: 'Opt-in', role: 'A larger coding worker that runs alone for demanding development tasks' },
-  { name: 'Qwen3.5 27B', lane: 'Large strong', context: 'Opt-in', role: 'A larger reasoning and vision worker reserved for difficult bounded jobs' },
-  { name: 'L3 8B Stheno v3.2', lane: 'Experimental', context: 'Outside router', role: 'A storytelling model kept separate from the production worker roster' },
-  { name: 'Abliterated Qwen3-Coder 30B', lane: 'Security', context: 'Isolated', role: 'A dedicated checkpoint serving the constrained PR-NYT Kali environment from a separate model store' },
+  { name: 'Muse Glimmer 1.5', lane: 'Coder', context: '16K default', role: 'Writes code and transforms structured data using the native text runtime' },
+  { name: 'Qwen3.5 9B', lane: 'Strong', context: '16K', role: 'Synthesizes research and reads longer documents, with 32K available when running alone' },
+  { name: 'Qwen2.5-Coder 32B', lane: 'Opt-in', context: '8K', role: 'Gives me a second implementation to compare with Muse’s work' },
+  { name: 'Qwen3-Coder 30B', lane: 'Opt-in', context: '8K', role: 'Takes on focused development tasks in a separate coding session' },
+  { name: 'Qwen3.5 27B', lane: 'Opt-in', context: '8K', role: 'Works through difficult reasoning and vision tasks' },
+  { name: 'Qwen3.8 27B', lane: 'Opt-in', context: '8K', role: 'An alternative for development experiments' },
+  { name: 'Devstral Small 2 24B', lane: 'Opt-in', context: '8K', role: 'Lets me compare approaches to software engineering tasks' },
+  { name: 'Qwen3 4B', lane: 'Background', context: '8K', role: 'Processes batches of small, independent jobs for The Grind' },
 ];
 
 const mcpTools = [
@@ -59,9 +61,9 @@ const mcpTools = [
     </figure>
 
     <aside class="lab-snapshot-note" aria-label="Inventory scope">
-      <span>Inventory snapshot · December 2026</span>
+      <span>M6 Mac mini · December 30, 2026</span>
       <p>
-        Measured locally and summarized for the public web. Private addresses, credentials, account names, and media
+        I checked the AI Mac locally. The MacBook Air and media server retain their December inventory. Private addresses, credentials, account names, and media
         titles are intentionally omitted.
       </p>
     </aside>
@@ -74,33 +76,41 @@ const mcpTools = [
             <p class="eyebrow">Local intelligence</p>
             <h2>Running AI locally</h2>
             <p>
-              Seven base model weights live across two isolated stores on the Mac, exposed through nine Ollama tags.
-              Three smaller models handle routine automatic routing, two larger workers are available for exclusive
-              opt-in jobs, one supports experiments, and one is dedicated to the security environment.
+              I use a 32 GB Mac mini to write code, sort information and make sense of research. Codex breaks
+              the work into small assignments. A local router picks a worker and checks that the Mac has
+              enough memory before it starts.
             </p>
           </div>
         </header>
 
         <dl class="lab-stats" aria-label="Local AI summary">
-          <div><dt>Base models</dt><dd>7</dd></div>
-          <div><dt>Ollama tags</dt><dd>9</dd></div>
-          <div><dt>Custom MCP tools</dt><dd>6</dd></div>
-          <div><dt>Model storage</dt><dd>68 <small>GB</small></dd></div>
+          <div><dt>Default roles</dt><dd>3</dd></div>
+          <div><dt>Muse context</dt><dd>128<small>K max</small></dd></div>
+          <div><dt>Personal Ollama tags</dt><dd>19</dd></div>
+          <div><dt>Personal store</dt><dd>142 <small>GiB</small></dd></div>
         </dl>
 
-        <section class="lab-detail-block" aria-labelledby="model-roster-title">
+        <section class="lab-callout" aria-labelledby="muse-title">
+          <div>
+            <p class="eyebrow">Primary coder</p>
+            <h3 id="muse-title">Meet Muse Glimmer 1.5</h3>
+          </div>
+          <p>For a small patch I usually give Muse a 16K context window. When a change spans several files,
+            I can choose 32K, 64K or 128K. The native text runtime starts for one job, has the router to itself,
+            then shuts down. In one synthetic 128K test, Muse read 102,368 input tokens and returned a correct
+            88-token answer in 357 seconds, including startup and generation.</p>
+        </section>
+
+        <section class="lab-detail-block lab-roster" aria-labelledby="model-roster-title">
           <div class="lab-detail-heading">
-            <h3 id="model-roster-title">One model stack, several rosters</h3>
-            <p>
-              I track the system in a few different ways. The installed roster records seven base models across the
-              personal and security stores. Ollama exposes them through nine tags because two personal models have
-              alternate configurations. The working roster has three automatic lanes—fast, coder, and strong—plus two
-              opt-in large lanes. Experimental and security models remain outside that production router.
-            </p>
+            <h3 id="model-roster-title">The working roster</h3>
+            <p>The first three workers handle everyday requests. I can also choose one of five larger models
+              or queue background work. Several Ollama tags share weights. The 142 GiB figure covers the personal
+              Ollama directory alone, excluding the separate security store and native runtime.</p>
           </div>
           <div class="lab-model-grid">
             {models.map((model) => (
-              <article class:list={['lab-model-card', { 'lab-model-card-security': model.lane === 'Security' }]}>
+              <article class="lab-model-card">
                 <div class="lab-model-meta"><span>{model.lane}</span><span>{model.context}</span></div>
                 <h4>{model.name}</h4>
                 <p>{model.role}</p>
@@ -109,30 +119,48 @@ const mcpTools = [
           </div>
         </section>
 
+        <section class="lab-detail-block" aria-labelledby="route-title">
+          <div class="lab-detail-heading">
+            <h3 id="route-title">Follow a task through the lab</h3>
+            <p>Choose an assignment to see what the worker returns to Codex for review.</p>
+          </div>
+          <div class="routes">
+            {[
+              ['Tag a batch of notes', 'Fast', 'Llama 3.2', 'I supply the categories. Codex checks the returned labels against the notes.'],
+              ['Change a Swift function', 'Coder', 'Muse Glimmer', 'Muse drafts the change. Codex reviews the diff and runs the relevant tests.'],
+              ['Compare sources', 'Strong', 'Qwen3.5', 'Qwen summarizes the evidence. Codex checks the claims against the original sources.']
+            ].map(([task,lane,worker,review],i) => (
+              <details name="route" open={i === 1}>
+                <summary>{task}</summary>
+                <p>Codex → {lane} → {worker} → Review</p>
+                <p>{review}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <div class="lab-two-column">
           <section class="lab-detail-block" aria-labelledby="router-title">
             <div class="lab-detail-heading">
               <h3 id="router-title">The token router</h3>
-              <p>Fast work stays fast; harder work earns more context.</p>
+              <p>How much can run at once?</p>
             </div>
             <ul class="lab-fact-list">
-              <li><strong>Fast lane</strong><span>Llama 3.2 3B · 4K context</span></li>
-              <li><strong>Coder lane</strong><span>Qwen2.5-Coder 7B · 8K context</span></li>
-              <li><strong>Strong lane</strong><span>Qwen3.5 9B · 16K, or 32K while exclusive</span></li>
-              <li><strong>Large coder</strong><span>Qwen3-Coder 30B · opt-in and exclusive</span></li>
-              <li><strong>Large strong</strong><span>Qwen3.5 27B · opt-in and exclusive</span></li>
-              <li><strong>Admission control</strong><span>Up to three small jobs, or one large job with the other workers unloaded</span></li>
+              <li><strong>Everyday work</strong><span>Up to three jobs, subject to worker availability and memory checks</span></li>
+              <li><strong>Memory budget</strong><span>Estimated limits of 16, 19 and 21 GiB for one, two and three ordinary jobs</span></li>
+              <li><strong>Exclusive work</strong><span>Muse and each opt-in model run alone with a 21 GiB budget</span></li>
+              <li><strong>The Grind</strong><span>A dedicated batch mode can admit four Qwen3 4B jobs together within 21 GiB. Interactive requests go to the front of the queue.</span></li>
             </ul>
             <p class="lab-footnote">
               Routing and memory checks are recorded locally for operational review. New inference pauses under
-              elevated memory pressure or when available memory falls below 2 GB.
+              elevated memory pressure or when available memory falls below 2 GiB.
             </p>
           </section>
 
           <section class="lab-detail-block" aria-labelledby="mcp-title">
             <div class="lab-detail-heading">
               <h3 id="mcp-title">MCP and local tools</h3>
-              <p>Two custom MCP servers: local_qwen for bounded local work and node_repl for persistent JavaScript.</p>
+              <p>Six local tools handle small assignments. A separate JavaScript session keeps state between steps.</p>
             </div>
             <ul class="lab-chip-list" aria-label="Local worker tools">
               {mcpTools.map((tool) => <li>{tool}</li>)}
@@ -150,10 +178,20 @@ const mcpTools = [
             <h3 id="internet-title">Local search first, browser only when needed.</h3>
           </div>
           <p>
-            A self-hosted SearXNG container handles public search. Static page retrieval is preferred; one bounded
+            A self-hosted SearXNG container starts on demand for public searches. The search service can shut down after the last request. Static page retrieval is preferred; one bounded
             headless-browser slot can step in when ordinary fetching fails. Results are cached, citations are retained,
             and research synthesis returns to the strong local model. There is no paid search API in this path.
           </p>
+        </section>
+
+        <section class="lab-callout lab-callout-muted" aria-labelledby="vision-title">
+          <div>
+            <p class="eyebrow">Experiments</p>
+            <h3 id="vision-title">Reading images and documents</h3>
+          </div>
+          <p>I keep Qwen3-VL 8B, GLM-OCR and a multimodal edition of Muse Glimmer on hand to test image
+            understanding and text recognition. My everyday document tool reads embedded text and searches
+            relevant passages. Scanned pages still need a separate OCR step.</p>
         </section>
 
         <section class="lab-callout lab-callout-security" aria-labelledby="security-lab-title">
@@ -173,12 +211,12 @@ const mcpTools = [
         <section class="lab-callout lab-callout-muted" aria-labelledby="photo-memory-title">
           <div>
             <p class="eyebrow">Also in the lab</p>
-            <h3 id="photo-memory-title">Photo Memory</h3>
+            <h3 id="photo-memory-title">From Photo Memory to UnEarth</h3>
           </div>
           <p>
-            A native Swift 6 macOS prototype for read-only Photos inventory, local SQLite metadata, and model-versioned
-            vector search. The app is deliberately offline: Photos stays untouched, previews are not persisted, and
-            production semantic search remains an experiment rather than a finished claim.
+            The original Photo Memory idea has grown into UnEarth. The Mac alpha can search a local Photos
+            library and show real matches in Explore. I’m still testing how well it finds the pictures
+            I remember when I can’t recall a date or filename.
             <a class="quiet-link" href="/photo-memory/">Read about the idea and share your reaction.</a>
           </p>
         </section>
@@ -208,12 +246,12 @@ const mcpTools = [
           <section class="lab-detail-block" aria-labelledby="workbench-title">
             <div class="lab-detail-heading">
               <h3 id="workbench-title">The workbench</h3>
-              <p>macOS 27.0.1 · roughly 654 GiB currently available.</p>
+              <p>macOS 27.3.1 · about 278 GiB free on December 30.</p>
             </div>
             <ul class="lab-fact-list">
-              <li><strong>Inference</strong><span>Ollama with three isolated local service lanes</span></li>
+              <li><strong>Inference</strong><span>Native Muse Inference for code and Ollama for the other workers</span></li>
               <li><strong>Development</strong><span>Codex, Python, Node/pnpm, Swift, and Git</span></li>
-              <li><strong>Containers</strong><span>Docker, currently hosting the local metasearch service</span></li>
+              <li><strong>Containers</strong><span>Docker and Colima for on-demand metasearch</span></li>
               <li><strong>Media tools</strong><span>FFmpeg for inspection, conversion, and measurement</span></li>
             </ul>
           </section>
@@ -399,3 +437,14 @@ const mcpTools = [
     />
   </div>
 </BaseLayout>
+
+<style>
+  @media (480px < width <= 767px) { .lab-model-card:last-child { grid-column: 1 / -1; } }
+  .lab-roster { margin-top: clamp(3rem, 6vw, 5rem); }
+  .routes { border-top: 1px solid var(--border); margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .routes details { border-bottom: 1px solid var(--border); padding: 1rem; }
+  .routes details[open] { background: var(--surface); }
+  .routes summary { cursor: pointer; font-weight: 600; }
+  .routes summary::marker, .routes p:first-of-type { color: var(--accent); }
+  .routes p { margin: .7rem 0 0; }
+</style>
