@@ -8,15 +8,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../utils/paths';
 
 const models = [
-  { name: 'Llama 3.2 3B', lane: 'Fast', context: '4K', role: 'Extraction, classification, tagging, and short rewrites' },
-  { name: 'Muse Glimmer 1.5', lane: 'Coder', context: '16K default', role: 'Writes code and transforms structured data using the native text runtime' },
-  { name: 'Qwen3.5 9B', lane: 'Strong', context: '16K', role: 'Synthesizes research and reads longer documents, with 32K available when running alone' },
-  { name: 'Qwen2.5-Coder 32B', lane: 'Opt-in', context: '8K', role: 'Gives me a second implementation to compare with Muse’s work' },
-  { name: 'Qwen3-Coder 30B', lane: 'Opt-in', context: '8K', role: 'Takes on focused development tasks in a separate coding session' },
-  { name: 'Qwen3.5 27B', lane: 'Opt-in', context: '8K', role: 'Works through difficult reasoning and vision tasks' },
-  { name: 'Qwen3.8 27B', lane: 'Opt-in', context: '8K', role: 'An alternative for development experiments' },
-  { name: 'Devstral Small 2 24B', lane: 'Opt-in', context: '8K', role: 'Lets me compare approaches to software engineering tasks' },
-  { name: 'Qwen3 4B', lane: 'Background', context: '8K', role: 'Processes batches of small, independent jobs for The Grind' },
+  { name: 'CLIP ViT-B/32', lane: 'Search', context: 'Core ML', role: 'CLIP puts words and pictures on the same map. I can search for “a red umbrella in the rain” even when the photo has no caption.' },
+  { name: 'InternVL3 1B', lane: 'Descriptions', context: 'Vision', role: 'This model looks at a photo and drafts a description of the scene, picking out details like objects, actions and surroundings.' },
+  { name: 'SFace', lane: 'People', context: 'OpenCV', role: 'SFace compares faces across pictures. In UnEarth I can review suggested matches and correct them when the model gets a person wrong.' },
 ];
 
 const mcpTools = [
@@ -34,13 +28,13 @@ const mcpTools = [
   socialImage={labSocial}
   socialImagePortrait={true}
   socialImageAlt="Red I, Robot book cover by Isaac Asimov"
-  description="Brian Merritt's local AI stack, Mac setup, home network, and media server—measured on the machines themselves."
+  description="Inside Brian Merritt’s home lab, from writing code with Muse Glimmer to searching a photo library with CLIP on a Mac mini."
 >
   <div class="page-shell lab-page">
     <PageIntro
       eyebrow="Technology"
       title="The Lab."
-      subtitle="Local models, small protocols, useful machines—and the network tying them together."
+      subtitle="Writing software, searching photographs and running a home media server on three Macs."
     />
 
     <aside class="lab-snapshot-note" aria-label="Agent Fleet field guide">
@@ -60,14 +54,6 @@ const mcpTools = [
       <figcaption>The Lab’s Mac workbench beneath a framed I, Robot cover.</figcaption>
     </figure>
 
-    <aside class="lab-snapshot-note" aria-label="Inventory scope">
-      <span>M6 Mac mini · December 30, 2026</span>
-      <p>
-        I checked the AI Mac locally. The MacBook Air and media server retain their December inventory. Private addresses, credentials, account names, and media
-        titles are intentionally omitted.
-      </p>
-    </aside>
-
     <div class="lab-inventory">
       <article class="lab-section" id="running-ai-locally">
         <header class="lab-section-header">
@@ -76,37 +62,29 @@ const mcpTools = [
             <p class="eyebrow">Local intelligence</p>
             <h2>Running AI locally</h2>
             <p>
-              I use a 32 GB Mac mini to write code, sort information and make sense of research. Codex breaks
-              the work into small assignments. A local router picks a worker and checks that the Mac has
-              enough memory before it starts.
+              My M6 Mac mini has 32 GB of memory. On it I can ask a coding model
+              to read a Swift project or find a photograph by describing a scene I remember from years ago.
             </p>
           </div>
         </header>
-
-        <dl class="lab-stats" aria-label="Local AI summary">
-          <div><dt>Default roles</dt><dd>3</dd></div>
-          <div><dt>Muse context</dt><dd>128<small>K max</small></dd></div>
-          <div><dt>Personal Ollama tags</dt><dd>19</dd></div>
-          <div><dt>Personal store</dt><dd>142 <small>GiB</small></dd></div>
-        </dl>
 
         <section class="lab-callout" aria-labelledby="muse-title">
           <div>
             <p class="eyebrow">Primary coder</p>
             <h3 id="muse-title">Meet Muse Glimmer 1.5</h3>
           </div>
-          <p>For a small patch I usually give Muse a 16K context window. When a change spans several files,
-            I can choose 32K, 64K or 128K. The native text runtime starts for one job, has the router to itself,
-            then shuts down. In one synthetic 128K test, Muse read 102,368 input tokens and returned a correct
-            88-token answer in 357 seconds, including startup and generation.</p>
+          <p>Muse is my first choice for Swift. I usually give it 16K tokens to work with. For a change that
+            touches several files, I can open that window to 128K. In a synthetic test on this Mac, Muse read
+            <strong>102,368 tokens</strong> and returned the correct answer in just under six minutes,
+            including the time it took to start the model.</p>
         </section>
 
         <section class="lab-detail-block lab-roster" aria-labelledby="model-roster-title">
           <div class="lab-detail-heading">
-            <h3 id="model-roster-title">The working roster</h3>
-            <p>The first three workers handle everyday requests. I can also choose one of five larger models
-              or queue background work. Several Ollama tags share weights. The 142 GiB figure covers the personal
-              Ollama directory alone, excluding the separate security store and native runtime.</p>
+            <h3 id="model-roster-title">How UnEarth finds a photograph</h3>
+            <p>I started building UnEarth for the times I remember what a photo looked like but have
+              no idea when I took it. The Mac alpha pairs a local Photos library with three different ways
+              to understand a picture.</p>
           </div>
           <div class="lab-model-grid">
             {models.map((model) => (
@@ -117,6 +95,7 @@ const mcpTools = [
               </article>
             ))}
           </div>
+          <p class="lab-footnote"><a class="quiet-link" href="/photo-memory/">Read the original Photo Memory idea and share your reaction →</a></p>
         </section>
 
         <section class="lab-detail-block" aria-labelledby="route-title">
@@ -142,32 +121,27 @@ const mcpTools = [
         <div class="lab-two-column">
           <section class="lab-detail-block" aria-labelledby="router-title">
             <div class="lab-detail-heading">
-              <h3 id="router-title">The token router</h3>
-              <p>How much can run at once?</p>
+              <h3 id="router-title">Sharing 32 GB of memory</h3>
+              <p>A local router decides which jobs can share the Mac and which need it to themselves.</p>
             </div>
             <ul class="lab-fact-list">
-              <li><strong>Everyday work</strong><span>Up to three jobs, subject to worker availability and memory checks</span></li>
-              <li><strong>Memory budget</strong><span>Estimated limits of 16, 19 and 21 GiB for one, two and three ordinary jobs</span></li>
-              <li><strong>Exclusive work</strong><span>Muse and each opt-in model run alone with a 21 GiB budget</span></li>
-              <li><strong>The Grind</strong><span>A dedicated batch mode can admit four Qwen3 4B jobs together within 21 GiB. Interactive requests go to the front of the queue.</span></li>
+              <li><strong>Code</strong><span>Muse runs alone. When I want a second take on a patch, I run Qwen2.5-Coder 32B separately.</span></li>
+              <li><strong>Research</strong><span>Llama sorts short notes while Qwen3.5 works through longer sources.</span></li>
+              <li><strong>The Grind</strong><span>Small jobs run in the background. When I sit down to work, my requests go to the front of the queue.</span></li>
             </ul>
-            <p class="lab-footnote">
-              Routing and memory checks are recorded locally for operational review. New inference pauses under
-              elevated memory pressure or when available memory falls below 2 GiB.
-            </p>
           </section>
 
           <section class="lab-detail-block" aria-labelledby="mcp-title">
             <div class="lab-detail-heading">
               <h3 id="mcp-title">MCP and local tools</h3>
-              <p>Six local tools handle small assignments. A separate JavaScript session keeps state between steps.</p>
+              <p>I use the Model Context Protocol to give Codex access to tools on the Mac.</p>
             </div>
             <ul class="lab-chip-list" aria-label="Local worker tools">
               {mcpTools.map((tool) => <li>{tool}</li>)}
             </ul>
             <p class="lab-footnote">
-              The stack speaks MCP over stdio, native Ollama HTTP, and an OpenAI-compatible chat-completions API.
-              SQLite backs routing state, caching, and content-free usage metrics.
+              For a long document, a local search pulls out the relevant passages first. I can trace
+              a summary back to the pages it came from.
             </p>
           </section>
         </div>
@@ -175,51 +149,23 @@ const mcpTools = [
         <section class="lab-callout" aria-labelledby="internet-title">
           <div>
             <p class="eyebrow">Internet access</p>
-            <h3 id="internet-title">Local search first, browser only when needed.</h3>
+            <h3 id="internet-title">How I research a question</h3>
           </div>
-          <p>
-            A self-hosted SearXNG container starts on demand for public searches. The search service can shut down after the last request. Static page retrieval is preferred; one bounded
-            headless-browser slot can step in when ordinary fetching fails. Results are cached, citations are retained,
-            and research synthesis returns to the strong local model. There is no paid search API in this path.
-          </p>
-        </section>
-
-        <section class="lab-callout lab-callout-muted" aria-labelledby="vision-title">
-          <div>
-            <p class="eyebrow">Experiments</p>
-            <h3 id="vision-title">Reading images and documents</h3>
-          </div>
-          <p>I keep Qwen3-VL 8B, GLM-OCR and a multimodal edition of Muse Glimmer on hand to test image
-            understanding and text recognition. My everyday document tool reads embedded text and searches
-            relevant passages. Scanned pages still need a separate OCR step.</p>
+          <p>I run my own copy of SearXNG. It sends a query to search engines, then my Mac fetches
+            the pages and keeps the source links alongside the results. Qwen compares the passages
+            locally so I can go straight from a claim to the original page.</p>
         </section>
 
         <section class="lab-callout lab-callout-security" aria-labelledby="security-lab-title">
           <div>
             <p class="eyebrow">Isolated security environment</p>
-            <h3 id="security-lab-title">An abliterated model in a constrained Kali workspace.</h3>
+            <h3 id="security-lab-title">A separate workspace for security research</h3>
           </div>
-          <p>
-            PR-NYT pairs an ARM64 Kali virtual machine with a dedicated Qwen3-Coder 30B abliterated checkpoint. The
-            model runs natively on the Mac with Metal acceleration while the VM remains an isolated client, separated
-            from the personal Ollama roster and pinned to its own model service. Security tooling is bounded by an
-            explicit policy gate, confirmed targets, command allowlists, timeouts, and audit logs—the isolation and
-            controls are the boundary, not the model prompt.
-          </p>
+          <p>I run Kali Linux in a virtual machine. A dedicated Qwen3-Coder 30B model runs on the Mac
+            through Metal, separate from my everyday coding tools. I limit which commands the workspace
+            can run and keep a log of each session.</p>
         </section>
 
-        <section class="lab-callout lab-callout-muted" aria-labelledby="photo-memory-title">
-          <div>
-            <p class="eyebrow">Also in the lab</p>
-            <h3 id="photo-memory-title">From Photo Memory to UnEarth</h3>
-          </div>
-          <p>
-            The original Photo Memory idea has grown into UnEarth. The Mac alpha can search a local Photos
-            library and show real matches in Explore. I’m still testing how well it finds the pictures
-            I remember when I can’t recall a date or filename.
-            <a class="quiet-link" href="/photo-memory/">Read about the idea and share your reaction.</a>
-          </p>
-        </section>
       </article>
 
       <article class="lab-section" id="mac-setup">
@@ -229,8 +175,8 @@ const mcpTools = [
             <p class="eyebrow">The working machines</p>
             <h2>My Mac setup</h2>
             <p>
-              The M6 Mac mini is the stationary AI and orchestration machine. Its portable counterpart is an M5
-              MacBook Air for everyday work and development away from the desk.
+              The mini stays on my desk and handles the long jobs. I take the MacBook Air with me
+              and connect back to the lab when I need more than the laptop.
             </p>
           </div>
         </header>
@@ -246,10 +192,10 @@ const mcpTools = [
           <section class="lab-detail-block" aria-labelledby="workbench-title">
             <div class="lab-detail-heading">
               <h3 id="workbench-title">The workbench</h3>
-              <p>macOS 27.3.1 · about 278 GiB free on December 30.</p>
+              <p>Mac mini M6 · macOS 27.3.1</p>
             </div>
             <ul class="lab-fact-list">
-              <li><strong>Inference</strong><span>Native Muse Inference for code and Ollama for the other workers</span></li>
+              <li><strong>Inference</strong><span>Native Muse Inference, Ollama and Core ML</span></li>
               <li><strong>Development</strong><span>Codex, Python, Node/pnpm, Swift, and Git</span></li>
               <li><strong>Containers</strong><span>Docker and Colima for on-demand metasearch</span></li>
               <li><strong>Media tools</strong><span>FFmpeg for inspection, conversion, and measurement</span></li>
@@ -259,7 +205,7 @@ const mcpTools = [
           <section class="lab-detail-block" aria-labelledby="extensions-title">
             <div class="lab-detail-heading">
               <h3 id="extensions-title">Agent tooling</h3>
-              <p>The coding environment is broader than the model runtime.</p>
+              <p>I use Codex to test the interface, review changes and prepare releases.</p>
             </div>
             <ul class="lab-chip-list">
               <li>Browser and computer use</li>
@@ -280,10 +226,8 @@ const mcpTools = [
               <span>13-inch · 32 GB · 1 TB</span>
             </h3>
             <p>
-              The portable counterpart to the AI Mac mini. My MacBook Air handles everyday computing, development on
-              the move, and access to the rest of the home lab. It can run local language models independently for
-              shorter inference, experimentation, and testing; sustained inference and multi-agent workloads stay on
-              the M6 Mac mini.
+              I use the Air to prototype features and run smaller models on the go. A long batch
+              can keep running at home while I review the code somewhere else.
             </p>
           </header>
 
@@ -320,10 +264,6 @@ const mcpTools = [
             </section>
           </div>
 
-          <p class="lab-footnote">
-            The Air is a capable independent computer, not another always-on server. Its hardware configuration is
-            owner-confirmed; its live software inventory and available disk space were not audited from the AI Mac mini.
-          </p>
         </section>
 
         <section class="lab-detail-block" aria-labelledby="network-title">
@@ -354,10 +294,6 @@ const mcpTools = [
               <small>Development · local AI · personal workstation</small>
             </div>
           </div>
-          <p class="lab-footnote">
-            The MacBook Air hardware is confirmed as model Mac17,3. Its live software inventory and currently available
-            disk space were not audited from the AI Mac mini.
-          </p>
         </section>
       </article>
 
@@ -368,7 +304,7 @@ const mcpTools = [
             <p class="eyebrow">Storage and playback</p>
             <h2>My home media server</h2>
             <p>
-              A second Mac mini—model Macmini9,1—runs Plex and presents the large storage volumes used for media,
+              My M1 Mac mini runs Plex and manages storage for media,
               archives, shared files, and backups.
             </p>
           </div>
@@ -385,7 +321,7 @@ const mcpTools = [
           <section class="lab-detail-block" aria-labelledby="plex-title">
             <div class="lab-detail-heading">
               <h3 id="plex-title">Inside Plex</h3>
-              <p>Aggregate library data, without exposing the watch list.</p>
+              <p>Movies and television share the same library server.</p>
             </div>
             <ul class="lab-fact-list">
               <li><strong>Movies</strong><span>71 titles · 135.4 hours · 2.06 TiB</span></li>
@@ -404,7 +340,7 @@ const mcpTools = [
               <li><strong>Plex</strong><span>Library catalog and playback</span></li>
               <li><strong>SMB</strong><span>Media, archive, and system-volume sharing</span></li>
               <li><strong>Time Machine</strong><span>Network and attached backup targets</span></li>
-              <li><strong>Bonjour</strong><span>Local service discovery; SSH is advertised but not used by this audit</span></li>
+              <li><strong>Bonjour</strong><span>Helps the other Macs find shared services on the network</span></li>
             </ul>
           </section>
         </div>
@@ -412,7 +348,7 @@ const mcpTools = [
         <section class="lab-detail-block" aria-labelledby="volumes-title">
           <div class="lab-detail-heading">
             <h3 id="volumes-title">Volumes at a glance</h3>
-            <p>Binary capacity figures reported by the mounted filesystems.</p>
+            <p>How I divide the storage between media, archives and backups.</p>
           </div>
           <div class="lab-table-wrap">
             <table class="lab-table">
@@ -440,7 +376,8 @@ const mcpTools = [
 
 <style>
   @media (480px < width <= 767px) { .lab-model-card:last-child { grid-column: 1 / -1; } }
-  .lab-roster { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  .lab-roster { margin-block: clamp(2.5rem, 5vw, 3.5rem); }
+  .lab-roster .lab-model-grid { margin-bottom: 0; }
   .routes { border-top: 1px solid var(--border); margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
   .routes details { border-bottom: 1px solid var(--border); padding: 1rem; }
   .routes details[open] { background: var(--surface); }
