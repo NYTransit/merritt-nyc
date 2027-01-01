@@ -62,9 +62,9 @@ const mcpTools = [
         <header class="lab-section-header">
           <span class="lab-section-number" aria-hidden="true">01</span>
           <div>
-            <p class="eyebrow">Local intelligence</p>
+            <p class="eyebrow">AI infrastructure</p>
             <h2>Meet the setup</h2>
-            <p>Codex and Grok Build work together to coordinate each project. For each task, the router on my M6 Mac mini chooses between a local model and a frontier model. When I’m writing code, I start with Muse.</p>
+            <p>Codex and Grok Build coordinate my projects. The router on my M6 Mac mini picks a local or frontier model for each task. When I need a dedicated cloud GPU, I spin up a pod on Runpod.</p>
           </div>
         </header>
 
@@ -123,6 +123,15 @@ const mcpTools = [
             </p>
           </section>
         </div>
+
+        <section class="lab-callout runpod" aria-labelledby="runpod-title">
+          <div>
+            <p class="eyebrow">Cloud GPU · Runpod</p>
+            <h3 id="runpod-title">Beyond the Mac mini</h3>
+          </div>
+          <p>I use Runpod for PyTorch experiments and Venture Lab benchmarks. Each pod gives me an
+            NVIDIA RTX PRO 6000 Blackwell Server Edition with 96&nbsp;GB of dedicated GPU memory.</p>
+        </section>
 
         <section class="lab-detail-block" aria-labelledby="crew-title">
           <div class="lab-detail-heading">
@@ -405,6 +414,7 @@ const mcpTools = [
   .crew a:hover, .crew a:focus-visible { color: var(--accent); text-decoration: underline; }
   @media (max-width: 767px) { .handoffs { grid-template-columns: 1fr; } }
   @media (480px < width <= 767px) { .lab-model-card:last-child { grid-column: 1 / -1; } }
+  .runpod { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
   .lab-roster { margin-block: clamp(2.5rem, 5vw, 3.5rem); }
   .lab-roster .lab-model-grid { margin-bottom: 0; }
   .research { margin: 1.5rem 0 clamp(2.5rem, 5vw, 3.5rem); padding-block: 1rem; border-block: 1px solid var(--border); }
